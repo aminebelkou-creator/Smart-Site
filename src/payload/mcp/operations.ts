@@ -137,6 +137,24 @@ export async function withOperation(
     await req.payload.db.commitTransaction(transactionID)
   } catch (error) {
     await req.payload.db.rollbackTransaction(transactionID).catch(() => undefined)
+    // AGI: media is stored on the local disk, where a failed save leaves at most
+    // a harmless orphan file. Release this operation's own pending upload
+    // reservation so the identical image can be retried, instead of blocking it
+    // until someone repairs the database by hand. Other reservations are untouched.
+    if (args.target === "media")
+      await req.payload
+        .delete({
+          collection: "smartsite-uploads" as any,
+          where: {
+            and: [
+              { operationKey: { equals: operationKey(req, args.operationId) } },
+              { state: { equals: "pending" } },
+            ],
+          },
+          overrideAccess: true,
+          req: { ...req, transactionID: undefined } as PayloadRequest,
+        })
+        .catch(() => undefined)
     // Do not replay stale patches. A concurrent winner can be reconciled via status.
     if ((error as any)?.code === 112 || (error as any)?.code === 11000)
       throw new APIError(

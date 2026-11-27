@@ -481,7 +481,10 @@ export async function uploadMedia(args: Record<string, unknown>, req: PayloadReq
     throw new APIError("Images must be at most 2 MiB; resize first.", 400)
   const metadata = await sharp(bytes, { limitInputPixels: 40_000_000 }).metadata()
   if (!["png", "jpeg", "webp"].includes(metadata.format ?? ""))
-    throw new APIError("Upload a PNG, JPEG or WebP image.", 400)
+    throw new APIError(
+      "Upload a PNG, JPEG or WebP image. iPhone HEIC photos: re-save as JPEG first (or set Camera > Formats > Most Compatible).",
+      400
+    )
   const digest = createHash("sha256").update(bytes).digest("hex")
   const name = `website-${digest}.${metadata.format === "jpeg" ? "jpg" : metadata.format}`
   // Reserve before any filesystem/object-storage effect. A failed transaction

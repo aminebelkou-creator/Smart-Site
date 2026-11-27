@@ -170,23 +170,13 @@ try {
   }
   await assert.rejects(withOperation(args, req, uploadMedia), /Injected/)
   payload.create = originalCreate
+  // AGI: a failed local-disk upload releases its own reservation automatically.
   assert.equal(
     JSON.parse((await operationStatus(args, req)).content[0].text).status,
-    "storage-pending"
+    "unknown"
   )
-  await assert.rejects(withOperation(args, req, uploadMedia), /unfinished storage/)
   await access(marker)
-  // Simulate reviewed repair of this exact owned failure, never broad cleanup.
-  const reservation = await payload.find({
-    collection: "smartsite-uploads" as any,
-    where: { state: { equals: "pending" } },
-    limit: 1,
-  })
   await rm(marker)
-  await payload.delete({
-    collection: "smartsite-uploads" as any,
-    id: reservation.docs[0].id,
-  })
   const recovered = JSON.parse(
     (await withOperation(args, req, uploadMedia)).content[0].text
   )

@@ -55,6 +55,9 @@ export const Media: CollectionConfig = {
   upload: {
     staticDir: mediaDirectory || path.resolve(dirname, "../../../public/media"),
     focalPoint: true,
+    // AGI: phone photos (12–50 MP) are shrunk on upload so the 2 GB server
+    // never has to process or store full-size originals.
+    resizeOptions: { width: 2560, height: 2560, fit: "inside", withoutEnlargement: true },
     adminThumbnail: "thumbnail",
     formatOptions: { format: "webp", options: { quality: 85 } },
     imageSizes: [

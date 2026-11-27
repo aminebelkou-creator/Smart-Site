@@ -7,6 +7,15 @@
 {$CADDY_SITE_ADDRESS::80} {
 	encode zstd gzip
 
+	# AGI: the old temporary address sends visitors (and the admin) to the
+	# real domain, where logins work. The MCP endpoint is left alone so
+	# connectors still configured with the old address keep working.
+	@oldHost {
+		host 43-157-108-87.sslip.io
+		not path /api/mcp*
+	}
+	redir @oldHost https://americangroup-international.com{uri} permanent
+
 	reverse_proxy app:3000 {
 		header_up Host {http.request.host}
 		header_up X-Forwarded-Host {http.request.host}

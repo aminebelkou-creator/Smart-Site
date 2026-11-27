@@ -4,6 +4,7 @@ import type { CollectionSlug, GlobalSlug, PayloadRequest, Field, Where } from "p
 import { z } from "zod"
 import sharp from "sharp"
 import { projectContentResponse } from "@/payload/mcp/projection"
+import { fetchRemoteImage } from "@/payload/mcp/remote-image"
 import { withOperation, operationStatus, operationKey } from "@/payload/mcp/operations"
 import { revalidate, revalidateGlobal } from "@/lib/cache"
 import type { MCPPluginConfig } from "@payloadcms/plugin-mcp"
@@ -473,12 +474,23 @@ export async function contentSave(args: Record<string, unknown>, req: PayloadReq
 
 export async function uploadMedia(args: Record<string, unknown>, req: PayloadRequest) {
   editor(req)
-  const encoded = args.base64 as string
-  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded))
-    throw new APIError("Provide plain base64 image bytes.", 400)
-  const bytes = Buffer.from(encoded, "base64")
-  if (!bytes.length || bytes.length > 2 * 1024 * 1024)
-    throw new APIError("Images must be at most 2 MiB; resize first.", 400)
+  const link = typeof args.url === "string" ? args.url.trim() : ""
+  const encoded = typeof args.base64 === "string" ? args.base64 : ""
+  if (Boolean(link) === Boolean(encoded))
+    throw new APIError("Provide exactly one of url (https link) or base64.", 400)
+  let bytes: Buffer
+  if (link) {
+    // AGI: the server downloads, checks and shrinks the image itself.
+    bytes = await fetchRemoteImage(link)
+    if (bytes.length > 8 * 1024 * 1024)
+      throw new APIError("The image is still larger than 8 MiB after resizing.", 400)
+  } else {
+    if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded))
+      throw new APIError("Provide plain base64 image bytes.", 400)
+    bytes = Buffer.from(encoded, "base64")
+    if (!bytes.length || bytes.length > 2 * 1024 * 1024)
+      throw new APIError("Images must be at most 2 MiB; resize first.", 400)
+  }
   const metadata = await sharp(bytes, { limitInputPixels: 40_000_000 }).metadata()
   if (!["png", "jpeg", "webp"].includes(metadata.format ?? ""))
     throw new APIError(
@@ -589,10 +601,11 @@ export const smartsiteTools: NonNullable<NonNullable<MCPPluginConfig["mcp"]>["to
   {
     name: "smartsiteUploadMedia",
     description:
-      "Upload a new PNG, JPEG or WebP (up to 2 MiB) through the existing configured Payload storage. Supply base64 bytes and meaningful alt text; never a server path, remote URL or storage credential. Identical bytes reuse the previous upload without changing its alt text. Save the returned media ID in the intended content field. Existing media are never replaced or deleted. Larger files and other formats use the CMS upload interface.",
+      "Upload a new PNG, JPEG or WebP into the media library with meaningful alt text. Prefer `url`: a public https link to the image (up to 20 MB); the server downloads it, refuses private addresses, removes metadata and shrinks it to fit 2560 px, so never type an image out. Use `base64` (plain, up to 2 MiB) only for tiny images. Give exactly one of url or base64; never a server path or storage credential. Identical images reuse the previous upload without changing its alt text. Save the returned media ID in the intended content field. Existing media are never replaced or deleted.",
     parameters: {
       operationId: z.string().uuid(),
-      base64: z.string().min(1).max(2_800_000),
+      url: z.string().url().max(2048).optional(),
+      base64: z.string().min(1).max(2_800_000).optional(),
       alt: z.string().min(1).max(1000),
     },
     handler: (args, req) => withOperation({ ...args, target: "media" }, req, uploadMedia),

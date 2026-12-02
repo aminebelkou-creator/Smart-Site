@@ -14,6 +14,7 @@ import {
 import { revalidateTag } from "next/cache"
 import { Plugin, Config } from "payload"
 import { markAsReadAfterRead } from "@/payload/hooks/form-submissions"
+import { formSpamGuard } from "@/payload/hooks/form-spam-guard"
 import { beforeSyncWithSearch } from "@/lib/search/beforeSync"
 import { searchFields } from "@/lib/search/fieldOverrides"
 import { revalidateCollection } from "@/lib/cache"
@@ -204,6 +205,7 @@ export const websiteForms = formBuilderPlugin({
       ]
     },
     hooks: {
+      beforeValidate: [formSpamGuard],
       afterRead: [markAsReadAfterRead],
     },
     access: {

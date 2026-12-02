@@ -4,7 +4,7 @@ import type { Form as PayloadForm } from "@payloadcms/plugin-form-builder/types"
 import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical"
 
 import { useRouter } from "next/navigation"
-import React, { useCallback, useState } from "react"
+import React, { useCallback, useEffect, useRef, useState } from "react"
 import { FormProvider, useForm } from "react-hook-form"
 
 import { getClientSideURL } from "@/lib/get-url"
@@ -14,6 +14,7 @@ import { cn } from "@/lib/ui"
 
 import { fields } from "@/components/fields/form/fields"
 import { formDefaultValues } from "@/components/fields/form/default-values"
+import { Turnstile } from "@/components/fields/form/turnstile"
 
 export type FormBlockProps = {
   blockName?: string
@@ -61,6 +62,16 @@ export const FormBlock: React.FC<
   const [error, setError] = useState<{ message: string; status?: string }>()
   const router = useRouter()
 
+  // Anti-spam: render time, hidden honeypot field and Cloudflare Turnstile token
+  const shownAt = useRef<number>(0)
+  const honeypot = useRef<HTMLInputElement>(null)
+  const turnstileToken = useRef<string>("")
+  const [turnstileReset, setTurnstileReset] = useState(0)
+
+  useEffect(() => {
+    shownAt.current = Date.now()
+  }, [])
+
   const onSubmit = useCallback(
     (data: any) => {
       let loadingTimerID: ReturnType<typeof setTimeout>
@@ -85,6 +96,9 @@ export const FormBlock: React.FC<
             }),
             headers: {
               "Content-Type": "application/json",
+              "x-agi-elapsed": String(shownAt.current ? Date.now() - shownAt.current : 0),
+              "x-agi-hp": honeypot.current?.value || "",
+              "x-agi-turnstile": turnstileToken.current,
             },
             method: "POST",
           })
@@ -100,6 +114,7 @@ export const FormBlock: React.FC<
               message: res.errors?.[0]?.message || "Internal Server Error",
               status: res.status,
             })
+            setTurnstileReset(n => n + 1)
 
             return
           }
@@ -116,6 +131,7 @@ export const FormBlock: React.FC<
           setError({
             message: "Something went wrong.",
           })
+          setTurnstileReset(n => n + 1)
         }
       }
 
@@ -146,7 +162,7 @@ export const FormBlock: React.FC<
 
           {isLoading && !hasSubmitted && <p>Loading, please wait...</p>}
 
-          {error && <div>{`${error.status || "500"}: ${error.message || ""}`}</div>}
+          {error && <div role="alert">{error.message || "Something went wrong."}</div>}
 
           {!hasSubmitted && (
             <form id={formID} onSubmit={handleSubmit(onSubmit)}>
@@ -173,6 +189,30 @@ export const FormBlock: React.FC<
                   )
                 })}
               </div>
+
+              {/* Honeypot: hidden from people, bots tend to fill it */}
+              <div
+                aria-hidden="true"
+                style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}
+              >
+                <label htmlFor={`agi-website-${formID}`}>Leave this field empty</label>
+                <input
+                  ref={honeypot}
+                  id={`agi-website-${formID}`}
+                  name="agi_website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  defaultValue=""
+                />
+              </div>
+
+              <Turnstile
+                onToken={token => {
+                  turnstileToken.current = token
+                }}
+                resetKey={turnstileReset}
+              />
 
               <Button
                 className="mt-content flex w-full items-center justify-center"

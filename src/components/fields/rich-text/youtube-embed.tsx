@@ -17,7 +17,22 @@ type Props = {
 
 export function YouTubeEmbed({ videoId, title, url }: Props) {
   const [playing, setPlaying] = React.useState(false)
-  const [thumb, setThumb] = React.useState(`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`)
+  // hqdefault exists for every processed video, so it is rendered first (also in the server HTML).
+  // The sharper maxresdefault is swapped in only after it is confirmed to be a real image:
+  // when it is missing, YouTube answers with a 120x90 grey placeholder instead of an error.
+  const [thumb, setThumb] = React.useState(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`)
+
+  React.useEffect(() => {
+    let cancelled = false
+    const probe = new Image()
+    probe.onload = () => {
+      if (!cancelled && probe.naturalWidth > 320) setThumb(probe.src)
+    }
+    probe.src = `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`
+    return () => {
+      cancelled = true
+    }
+  }, [videoId])
 
   return (
     <figure className="agi-yt not-prose">
@@ -41,17 +56,7 @@ export function YouTubeEmbed({ videoId, title, url }: Props) {
             <img
               src={thumb}
               alt=""
-              loading="lazy"
               decoding="async"
-              onLoad={(e) => {
-                // maxresdefault does not exist for every video: YouTube then serves a 120px grey placeholder
-                if (e.currentTarget.naturalWidth <= 120 && thumb.includes("maxresdefault")) {
-                  setThumb(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`)
-                }
-              }}
-              onError={() => {
-                if (thumb.includes("maxresdefault")) setThumb(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`)
-              }}
             />
             <span className="agi-yt__shade" aria-hidden="true" />
             <span className="agi-yt__play" aria-hidden="true">

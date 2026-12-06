@@ -77,7 +77,11 @@ const contentVariants = tv({
   },
 })
 
-export function ContentComponent(props: ContentBlock & { mapQuery?: string | null }) {
+export function ContentComponent(props: ContentBlock & {
+  mapQuery?: string | null
+  videoUrl?: string | null
+  videoPoster?: string | null
+}) {
   const {
     content,
     layout,
@@ -89,12 +93,15 @@ export function ContentComponent(props: ContentBlock & { mapQuery?: string | nul
     button,
     sectionSettings,
     mapQuery,
+    videoUrl,
+    videoPoster,
   } = props
 
   const mapSrc = mapQuery?.trim()
     ? `https://www.google.com/maps?q=${encodeURIComponent(mapQuery.trim())}&z=16&output=embed`
     : null
-  const hasMedia = Boolean(mapSrc || (showMedia && media))
+  const videoSrc = videoUrl?.trim() || null
+  const hasMedia = Boolean(mapSrc || videoSrc || (showMedia && media))
   const requestedLayout = layout ?? "stacked"
   const effectiveLayout =
     requestedLayout === "split" && !hasMedia ? "stacked" : requestedLayout
@@ -152,6 +159,16 @@ export function ContentComponent(props: ContentBlock & { mapQuery?: string | nul
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
+            />
+          </div>
+        ) : videoSrc ? (
+          <div className={`${mediaClassName} agi-video`}>
+            <video
+              src={videoSrc}
+              poster={videoPoster?.trim() || undefined}
+              controls
+              playsInline
+              preload="metadata"
             />
           </div>
         ) : hasMedia ? (

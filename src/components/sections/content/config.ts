@@ -102,6 +102,28 @@ export const Content: Block = {
     },
     {
       type: "collapsible",
+      label: "Video (optional)",
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: "videoUrl",
+          type: "text",
+          label: "Video file URL (.mp4)",
+          admin: {
+            description:
+              "e.g. /videos/university-pathways.mp4. Shows a video player in place of the image (uses the media position).",
+          },
+        },
+        {
+          name: "videoPoster",
+          type: "text",
+          label: "Poster image URL",
+          admin: { description: "Optional still image shown before the video plays." },
+        },
+      ],
+    },
+    {
+      type: "collapsible",
       label: "Call to action",
       fields: [
         {

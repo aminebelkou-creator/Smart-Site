@@ -17,7 +17,8 @@ import {
 
 import { cn } from "@/lib/ui"
 
-import { getYouTubeId, YouTubeEmbed } from "./youtube-embed"
+import { YouTubeEmbed } from "./youtube-embed"
+import { getYouTubeId } from "./youtube-id"
 
 type NodeTypes = DefaultNodeTypes | SerializedBlockNode<any>
 

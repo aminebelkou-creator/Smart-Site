@@ -67,6 +67,7 @@ export const Cards: Block = {
         },
         { name: "image", type: "upload", relationTo: "media", label: "Image (optional)" },
         link({ optional: true, overrides: { label: "Link (optional)" } }),
+        link({ optional: true, overrides: { name: "secondLink", label: "Second link (optional)" } }),
       ],
     },
     link({

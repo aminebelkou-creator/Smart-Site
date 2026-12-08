@@ -336,6 +336,10 @@ section.text-white .agi-cards--numbered .agi-card {
   color: var(--agi-navy);
 }
 
+.agi-more--second {
+  margin-top: 0;
+}
+
 .agi-more::after {
   content: " →";
 }

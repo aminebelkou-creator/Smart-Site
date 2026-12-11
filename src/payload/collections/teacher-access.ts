@@ -7,7 +7,7 @@ const prepare: CollectionBeforeChangeHook = ({ data }) => {
   if (typeof data?.email === "string") {
     data.email = normalizeEmail(data.email)
     if (!isAgiEmail(data.email)) {
-      throw new Error('Teacher email must contain "agi" or end with @americangroup-international.com')
+      throw new Error('Teacher email must have "agi" before the @, for example mr.noor.agi@gmail.com')
     }
   }
   if (typeof data?.passcode === "string" && data.passcode.trim()) {

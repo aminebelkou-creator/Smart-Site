@@ -44,7 +44,7 @@ export function TeacherLoginForm() {
           value={email}
           onChange={e => setEmail(e.target.value)}
           className={field}
-          placeholder="name@americangroup-international.com"
+          placeholder="mr.noor.agi@gmail.com"
         />
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium text-primary-800">

@@ -41,7 +41,7 @@ export async function POST(request: Request) {
   if (!isAgiEmail(email)) {
     recordFailure(`ip|${ip}`)
     return NextResponse.json(
-      { ok: false, error: "Please use your AGI school email address." },
+      { ok: false, error: "Please use your AGI school email (it has "agi" before the @, like mr.noor.agi@gmail.com)." },
       { status: 401 },
     )
   }

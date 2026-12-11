@@ -7,13 +7,11 @@ import crypto from "crypto"
 export const TEACHER_COOKIE = "agi_teacher"
 const SESSION_SECONDS = 60 * 60 * 24 * 7
 
-const OFFICIAL_DOMAIN = "americangroup-international.com"
-
-/** Email must contain "agi" or belong to the official AGI domain. */
+/** The part before the @ must contain "agi", e.g. mr.noor.agi@gmail.com */
 export function isAgiEmail(email: string): boolean {
   const value = email.trim().toLowerCase()
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return false
-  return value.includes("agi") || value.endsWith(`@${OFFICIAL_DOMAIN}`)
+  return value.split("@")[0].includes("agi")
 }
 
 export function normalizeEmail(email: string): string {

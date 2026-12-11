@@ -8,6 +8,8 @@ import { Team } from "@/payload/collections/team"
 import { Services } from "@/payload/collections/services"
 import { Testimonials } from "@/payload/collections/testimonials"
 import { Templates } from "@/payload/collections/templates"
+import { TeacherAccess } from "@/payload/collections/teacher-access"
+import { TeacherResources } from "@/payload/collections/teacher-resources"
 import { getURIIndexCollection } from "@/payload/collections/uri-index"
 import { PublicationWork } from "@/lib/publication/collection"
 import { Header } from "@/payload/globals/header/config"
@@ -73,6 +75,8 @@ const config = buildConfig({
     getURIIndexCollection(inventory.map(item => item.slug as any)),
     PublicationWork,
     UpgradeReceipts,
+    TeacherAccess,
+    TeacherResources,
   ],
   cors: [getServerSideURL()].filter(Boolean),
   db,

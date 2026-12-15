@@ -1,0 +1,126 @@
+import configPromise from "@payload-config"
+import { cookies } from "next/headers"
+import { NextResponse } from "next/server"
+import { getPayload } from "payload"
+
+import { TEACHER_COOKIE, readSessionToken } from "@/lib/teacher-auth"
+
+export const dynamic = "force-dynamic"
+
+const SCHOOL_TZ = "Africa/Casablanca"
+const REPLY_TO = "americanschoolagadir@gmail.com"
+
+function esc(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+}
+
+/** YYYY-MM for a date in school time. */
+function monthKeyOf(date: Date): string {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: SCHOOL_TZ, year: "numeric", month: "2-digit" }).formatToParts(date)
+  const y = parts.find(p => p.type === "year")?.value
+  const m = parts.find(p => p.type === "month")?.value
+  return `${y}-${m}`
+}
+
+async function currentStaff(payload: any) {
+  const id = readSessionToken((await cookies()).get(TEACHER_COOKIE)?.value)
+  if (!id) return null
+  try {
+    const staff = await payload.findByID({ collection: "teacher-access", id, depth: 0, overrideAccess: true })
+    return staff && staff.active !== false ? staff : null
+  } catch {
+    return null
+  }
+}
+
+export async function POST(request: Request) {
+  const payload: any = await getPayload({ config: configPromise })
+  const staff = await currentStaff(payload)
+  if (!staff) return NextResponse.json({ ok: false, error: "Please sign in first." }, { status: 401 })
+
+  let body: Record<string, unknown> = {}
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 })
+  }
+  const text = (key: string, max = 200) => (typeof body[key] === "string" ? (body[key] as string).trim().slice(0, max) : "")
+
+  const studentName = text("studentName")
+  const grade = text("grade", 40)
+  const parentName = text("parentName")
+  const parentEmail = text("parentEmail").toLowerCase()
+  const reason = text("reason", 300)
+  const startTime = text("schoolStart", 20)
+  if (!studentName) return NextResponse.json({ ok: false, error: "Student name is required." }, { status: 400 })
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(parentEmail)) {
+    return NextResponse.json({ ok: false, error: "Please enter a valid parent email." }, { status: 400 })
+  }
+
+  let arrived = new Date()
+  const given = text("arrivedAt", 40)
+  if (given) {
+    const d = new Date(given)
+    if (!Number.isNaN(d.getTime())) arrived = d
+  }
+  const monthKey = monthKeyOf(arrived)
+
+  const previous = await payload.count({
+    collection: "late-arrivals",
+    where: {
+      and: [
+        { monthKey: { equals: monthKey } },
+        { parentEmail: { equals: parentEmail } },
+        { studentName: { equals: studentName } },
+      ],
+    },
+    overrideAccess: true,
+  })
+  const monthCount = (previous.totalDocs || 0) + 1
+
+  const doc = await payload.create({
+    collection: "late-arrivals",
+    data: {
+      studentName,
+      grade,
+      parentName,
+      parentEmail,
+      arrivedAt: arrived.toISOString(),
+      reason,
+      signedInBy: staff.name || staff.email,
+      monthKey,
+      monthCount,
+      emailSent: false,
+    },
+    overrideAccess: true,
+  })
+
+  const when = new Intl.DateTimeFormat("en-GB", {
+    timeZone: SCHOOL_TZ,
+    dateStyle: "full",
+    timeStyle: "short",
+  }).format(arrived)
+  const monthName = new Intl.DateTimeFormat("en-GB", { timeZone: SCHOOL_TZ, month: "long", year: "numeric" }).format(arrived)
+  const times = monthCount === 1 ? "1 time" : `${monthCount} times`
+  const greeting = parentName ? `Dear ${esc(parentName)},` : "Dear parent or guardian,"
+
+  let emailSent = false
+  try {
+    await payload.sendEmail({
+      to: parentEmail,
+      replyTo: REPLY_TO,
+      subject: `Late arrival: ${studentName}, ${new Intl.DateTimeFormat("en-GB", { timeZone: SCHOOL_TZ, dateStyle: "medium" }).format(arrived)}`,
+      html: `<p>${greeting}</p>
+<p>We are writing to let you know that <strong>${esc(studentName)}</strong>${grade ? ` (${esc(grade)})` : ""} arrived late to school on ${esc(when)}${startTime ? `, after the start of the school day at ${esc(startTime)}` : ""}.${reason ? ` The reason given was: ${esc(reason)}.` : ""}</p>
+<p>This is the <strong>${times}</strong> that ${esc(studentName)} has been late in ${esc(monthName)}.</p>
+<p>Arriving on time helps your child settle in and avoids missing the start of lessons. If there is anything we can do to help, please reply to this email.</p>
+<p>Kind regards,<br>${esc(String(staff.name || "The school office"))}<br>American Group International</p>`,
+    })
+    emailSent = true
+    await payload.update({ collection: "late-arrivals", id: doc.id, data: { emailSent: true }, overrideAccess: true })
+  } catch (error) {
+    payload.logger?.error?.(`Late arrival email failed: ${(error as Error)?.message}`)
+  }
+
+  return NextResponse.json({ ok: true, monthCount, emailSent })
+}

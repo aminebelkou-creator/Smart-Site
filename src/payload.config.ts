@@ -10,6 +10,7 @@ import { Testimonials } from "@/payload/collections/testimonials"
 import { Templates } from "@/payload/collections/templates"
 import { TeacherAccess } from "@/payload/collections/teacher-access"
 import { TeacherResources } from "@/payload/collections/teacher-resources"
+import { LateArrivals } from "@/payload/collections/late-arrivals"
 import { getURIIndexCollection } from "@/payload/collections/uri-index"
 import { PublicationWork } from "@/lib/publication/collection"
 import { Header } from "@/payload/globals/header/config"
@@ -77,6 +78,7 @@ const config = buildConfig({
     UpgradeReceipts,
     TeacherAccess,
     TeacherResources,
+    LateArrivals,
   ],
   cors: [getServerSideURL()].filter(Boolean),
   db,

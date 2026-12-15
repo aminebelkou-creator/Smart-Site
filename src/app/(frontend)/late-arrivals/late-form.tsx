@@ -2,6 +2,8 @@
 
 import { useState } from "react"
 
+import { LATE_KINDS } from "@/lib/late-kinds"
+
 const REASONS = ["Transport", "Illness", "Appointment", "Overslept", "Family reason", "No reason given", "Other"]
 
 function nowLocalInput(): string {
@@ -31,13 +33,13 @@ export function LateForm() {
       if (response.ok && result.ok) {
         setMessage({
           type: "ok",
-          text: `Saved. This is late number ${result.monthCount} this month. ${
+          text: `Saved. Number ${result.monthCount} this month. ${
             result.emailSent ? "The parent has been emailed." : "The email could not be sent, the record is saved."
           }`,
         })
         form.reset()
         setArrivedAt(nowLocalInput())
-        setTimeout(() => window.location.reload(), 2500)
+        setTimeout(() => setMessage(null), 8000)
       } else if (response.status === 401) {
         window.location.reload()
       } else {
@@ -61,7 +63,7 @@ export function LateForm() {
       </label>
       <label className={label}>
         Grade
-        <input name="grade" className={field} autoComplete="off" placeholder="e.g. Grade 8" />
+        <input name="grade" required className={field} autoComplete="off" placeholder="e.g. Grade 8" />
       </label>
       <label className={label}>
         Parent or guardian name
@@ -71,15 +73,20 @@ export function LateForm() {
         Parent email
         <input name="parentEmail" type="email" required className={field} autoComplete="off" />
       </label>
+      <fieldset className="grid gap-3 sm:grid-cols-2 md:col-span-2">
+        <legend className="mb-2 text-sm font-medium text-primary-800">What is this?</legend>
+        {LATE_KINDS.map(k => (
+          <label key={k.value} className="flex items-center gap-3 rounded-lg border border-primary-200 bg-white px-4 py-4 text-lg text-primary-900">
+            <input type="radio" name="kind" value={k.value} required className="h-5 w-5" />
+            {k.label}
+          </label>
+        ))}
+      </fieldset>
       <label className={label}>
-        Arrival date and time
+        Date and time
         <input type="datetime-local" required value={arrivedAt} onChange={e => setArrivedAt(e.target.value)} className={field} />
       </label>
       <label className={label}>
-        School start time (optional)
-        <input name="schoolStart" className={field} placeholder="e.g. 08:30" />
-      </label>
-      <label className={`${label} md:col-span-2`}>
         Reason
         <select name="reason" className={field} defaultValue="No reason given">
           {REASONS.map(r => (

@@ -1,8 +1,11 @@
 import configPromise from "@payload-config"
+import { randomUUID } from "node:crypto"
 import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
 import { getPayload } from "payload"
 
+import { getServerSideURL } from "@/lib/get-url"
+import { lateKind } from "@/lib/late-kinds"
 import { TEACHER_COOKIE, readSessionToken } from "@/lib/teacher-auth"
 
 export const dynamic = "force-dynamic"
@@ -51,7 +54,8 @@ export async function POST(request: Request) {
   const parentName = text("parentName")
   const parentEmail = text("parentEmail").toLowerCase()
   const reason = text("reason", 300)
-  const startTime = text("schoolStart", 20)
+  const kind = lateKind(text("kind", 40))
+  const early = kind.value === "leaving-early"
   if (!studentName) return NextResponse.json({ ok: false, error: "Student name is required." }, { status: 400 })
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(parentEmail)) {
     return NextResponse.json({ ok: false, error: "Please enter a valid parent email." }, { status: 400 })
@@ -72,11 +76,14 @@ export async function POST(request: Request) {
         { monthKey: { equals: monthKey } },
         { parentEmail: { equals: parentEmail } },
         { studentName: { equals: studentName } },
+        early ? { kind: { equals: "leaving-early" } } : { kind: { not_equals: "leaving-early" } },
       ],
     },
     overrideAccess: true,
   })
   const monthCount = (previous.totalDocs || 0) + 1
+
+  const confirmToken = randomUUID()
 
   const doc = await payload.create({
     collection: "late-arrivals",
@@ -91,6 +98,8 @@ export async function POST(request: Request) {
       monthKey,
       monthCount,
       emailSent: false,
+      kind: kind.value,
+      confirmToken,
     },
     overrideAccess: true,
   })
@@ -104,16 +113,20 @@ export async function POST(request: Request) {
   const times = monthCount === 1 ? "1 time" : `${monthCount} times`
   const greeting = parentName ? `Dear ${esc(parentName)},` : "Dear parent or guardian,"
 
+  const confirmUrl = `${getServerSideURL()}/late-arrivals/confirm?token=${confirmToken}`
+
   let emailSent = false
   try {
     await payload.sendEmail({
       to: parentEmail,
       replyTo: REPLY_TO,
-      subject: `Late arrival: ${studentName}, ${new Intl.DateTimeFormat("en-GB", { timeZone: SCHOOL_TZ, dateStyle: "medium" }).format(arrived)}`,
+      subject: `${kind.label}: ${studentName}, ${new Intl.DateTimeFormat("en-GB", { timeZone: SCHOOL_TZ, dateStyle: "medium" }).format(arrived)}`,
       html: `<p>${greeting}</p>
-<p>We are writing to let you know that <strong>${esc(studentName)}</strong>${grade ? ` (${esc(grade)})` : ""} arrived late to school on ${esc(when)}${startTime ? `, after the start of the school day at ${esc(startTime)}` : ""}.${reason ? ` The reason given was: ${esc(reason)}.` : ""}</p>
-<p>This is the <strong>${times}</strong> that ${esc(studentName)} has been late in ${esc(monthName)}.</p>
-<p>Arriving on time helps your child settle in and avoids missing the start of lessons. If there is anything we can do to help, please reply to this email.</p>
+<p>We are writing to let you know that <strong>${esc(studentName)}</strong>${grade ? ` (${esc(grade)})` : ""} ${kind.phrase} on ${esc(when)}.${reason ? ` The reason given was: ${esc(reason)}.` : ""}</p>
+<p>This is the <strong>${times}</strong> that ${esc(studentName)} has ${early ? "left early" : "been late"} in ${esc(monthName)}.</p>
+<p><strong>Please confirm that you received this message:</strong></p>
+<p><a href="${confirmUrl}" style="display:inline-block;background:#0A3161;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none">I received this message</a></p>
+<p>If you have a question, or did not expect this, please reply to this email.</p>
 <p>Kind regards,<br>${esc(String(staff.name || "The school office"))}<br>American Group International</p>`,
     })
     emailSent = true

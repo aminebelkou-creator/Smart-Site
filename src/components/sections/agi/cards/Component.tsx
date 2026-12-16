@@ -27,6 +27,7 @@ export type CardsBlockProps = {
     image?: any
     link?: CardLink | null
     secondLink?: CardLink | null
+    thirdLink?: CardLink | null
   }> | null
   moreLink?: CardLink | null
   sectionSettings?: SectionSettings | null
@@ -86,6 +87,11 @@ export function CardsComponent(props: CardsBlockProps) {
               {hasLink(card.secondLink) ? (
                 <CMSLink {...(card.secondLink as any)} appearance="link" className="agi-more agi-more--second">
                   {card.secondLink?.label || "Read more"}
+                </CMSLink>
+              ) : null}
+              {hasLink(card.thirdLink) ? (
+                <CMSLink {...(card.thirdLink as any)} appearance="link" className="agi-more agi-more--second">
+                  {card.thirdLink?.label || "Read more"}
                 </CMSLink>
               ) : null}
             </li>

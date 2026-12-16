@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kindergarten Phonics Test | American Group International</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.45 system-ui,sans-serif;background:#f4f7fb;color:#14223a}
+header{background:#0A3161;color:#fff;padding:14px;text-align:center}
+header img{width:56px}
+h1{font-size:1.3rem;margin:6px 0 0}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid #dde4ee;border-radius:14px;padding:16px;margin-bottom:14px;text-align:center}
+label{display:block;text-align:left;font-weight:600;margin:10px 0}
+input{display:block;width:100%;font:inherit;padding:10px;border:1px solid #cfd9e8;border-radius:8px}
+button,.btn{display:block;width:100%;border:0;border-radius:10px;background:#1681c4;color:#fff;font:600 1.05rem system-ui,sans-serif;padding:14px;margin:10px 0;cursor:pointer;text-align:center;text-decoration:none}
+button.alt{background:#e8f0fa;color:#0A3161}
+button.rec{background:#B22234}
+.pic{font-size:5rem;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid button{margin:0;background:#fff;color:#0A3161;border:2px solid #cfd9e8;font-size:2.2rem;min-height:84px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.chart{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chart div{border:1px solid #cfd9e8;border-radius:10px;padding:8px 2px}
+.chart b{display:block;font-size:1.7rem}
+.chart span{font-size:2rem}
+.chart small{display:block;color:#5b6b83}
+.slots{font-size:2.6rem;letter-spacing:.3em;min-height:64px;font-weight:700}
+.muted{color:#5b6b83;font-size:.92rem}
+.err{color:#B22234}
+</style>
+</head>
+<body>
+<header><img alt="American Group International" src="/agi-seal.webp"><h1>Phonics Test</h1><div>Kindergarten</div></header>
+<main id="m"></main>
+<script src="/phonics-lame.min.js"></script>
+<script>
+"use strict";
+const m = document.getElementById("m");
+const el = (tag, parent, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; parent.appendChild(e); return e; };
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const CHART = "🍎 apple,⚾ bat,🐱 cat,🐶 dog,🥚 egg,🐟 fish,🍬 gum,🎩 hat,🧊 igloo,🫙 jam,🪁 kite,🍃 leaf,🐭 mouse,🪺 nest,🐙 octopus,🐷 pig,👑 queen,💍 ring,☀️ sun,🦷 tooth,☂️ umbrella,🌋 volcano,🍉 watermelon,🦊 fox,🪀 yo-yo,🦓 zebra".split(",").map(s => s.split(" "));
+const VOWEL_WORDS = [["a","🍎 apple, 🐜 ant, 🐱 cat, 🫙 jam"],["e","🥚 egg, 🐘 elephant, 🪺 nest, 🥅 net"],["i","🧊 igloo, 🐛 inchworm, 🐟 fish, 🐷 pig"],["o","🐂 ox, 🐙 octopus, 🐶 dog, 📦 box"],["u","☂️ umbrella, ⬇️ under, 🚌 bus, ☀️ sun"]];
+
+let voice = null;
+function say(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.75;
+  voice = voice || speechSynthesis.getVoices().find(v => v.lang === "en-US");
+  if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}
+
+// ---------- questions ----------
+const PARTS = ["Letters", "Beginning sounds", "Short vowels", "Spelling", "Rhyming"];
+const Q = [];
+ABC.forEach(l => Q.push({ part: 0, ask: "Listen. Tap the letter.", say: "Tap the letter. " + l + ".", answer: l,
+  choices: shuffle([l, ...shuffle(ABC.filter(x => x !== l)).slice(0, 3)]) }));
+[["🍎","apple","A"],["⚽","ball","B"],["🐱","cat","C"],["🐶","dog","D"],["🐟","fish","F"],["🪁","kite","K"],["🍃","leaf","L"],["🐭","mouse","M"],["☀️","sun","S"],["🐢","turtle","T"]]
+  .forEach(([pic, word, l]) => Q.push({ part: 1, ask: "What letter does it start with?", pic, say: word, answer: l,
+    choices: shuffle([l, ...shuffle("ABCDFKLMPRST".split("").filter(x => x !== l && !(l === "C" && x === "K") && !(l === "K" && x === "C"))).slice(0, 3)]) }));
+[["🎩","hat","a"],["🦇","bat","a"],["🥚","egg","e"],["🔟","ten","e"],["🐷","pig","i"],["👄","lip","i"],["🐂","ox","o"],["📦","box","o"],["☀️","sun","u"],["🚌","bus","u"]]
+  .forEach(([pic, word, v]) => Q.push({ part: 2, ask: "Which vowel do you hear?", pic, say: word, answer: v, choices: ["a","e","i","o","u"] }));
+[["🐱","cat"],["🐷","pig"],["🥚","egg"],["🦈","fin"],["🌀","top"],["🚌","bus"],["🏃","run"],["🎉","fun"]]
+  .forEach(([pic, word]) => {
+    const own = [...new Set(word)];
+    const extra = shuffle("abcdefghijklmnoprstu".split("").filter(x => !own.includes(x))).slice(0, 6 - own.length);
+    Q.push({ part: 3, ask: "Listen and spell the word.", pic, say: word, answer: word, spell: true, choices: shuffle([...own, ...extra]) });
+  });
+[[["fin","pin","dog","tin"],"dog"],[["dog","fog","frog","run"],"run"],[["tag","ton","bag","rag"],"ton"]]
+  .forEach(([words, odd]) => Q.push({ part: 4, ask: "Which word does not rhyme?", say: words.join(". . ") + ".", answer: odd, choices: words }));
+
+let student = "", birth = "", at = 0, recording = null;
+const given = [];
+
+function intro() {
+  m.innerHTML = "";
+  const c = el("div", m, "", "card");
+  el("p", c, "An adult sits with the child. Turn the sound on. Read the buttons if needed, but do not help with the answers.");
+  const field = (label, type) => { const l = el("label", c, label); const i = el("input", l); i.type = type; return i; };
+  const name = field("Student name", "text"), dob = field("Birthdate", "date");
+  el("p", c, "Nothing is saved on the website. At the end you can email the result to the school.", "muted");
+  const err = el("p", c, "", "err");
+  el("button", c, "Start").onclick = () => {
+    student = name.value.trim(); birth = dob.value;
+    if (!student) { err.textContent = "Please enter the student name."; return; }
+    oral();
+  };
+}
+
+// ---------- oral part with MP3 recording ----------
+function oral() {
+  m.innerHTML = "";
+  const c = el("div", m, "", "card");
+  el("h2", c, "Say it out loud");
+  el("p", c, "For each letter say: 1. its name, 2. its sound, 3. a word. Then read the short vowel words.");
+  const status = el("p", c, "", "muted");
+  const rec = el("button", c, "🎙️ Start recording", "rec");
+  const out = el("div", c);
+  let recorder = null;
+  rec.onclick = async () => {
+    if (recorder) { rec.disabled = true; recorder.stop(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const chunks = [];
+      recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = e => chunks.push(e.data);
+      recorder.onstop = async () => {
+        stream.getTracks().forEach(t => t.stop());
+        status.textContent = "Preparing the MP3…";
+        const blob = new Blob(chunks, { type: recorder.mimeType });
+        recorder = null;
+        try { recording = await toMp3(blob); }
+        catch (e) { recording = new File([blob], fileName(blob.type.includes("mp4") ? "m4a" : "webm"), { type: blob.type }); }
+        status.textContent = "Recording ready.";
+        rec.disabled = false; rec.textContent = "🎙️ Record again";
+        out.innerHTML = "";
+        const a = el("audio", out); a.controls = true; a.src = URL.createObjectURL(recording);
+        saveButtons(out);
+      };
+      recorder.start();
+      rec.textContent = "⏹️ Stop recording";
+      status.textContent = "Recording…";
+    } catch (e) {
+      status.textContent = "The microphone is not available. Allow it in the browser, or record on another phone.";
+    }
+  };
+  const chart = el("div", c, "", "chart");
+  CHART.forEach(([pic, word], i) => { const d = el("div", chart); el("b", d, ABC[i] + ABC[i].toLowerCase()); el("span", d, pic); el("small", d, word); });
+  el("h3", c, "Short vowel words");
+  VOWEL_WORDS.forEach(([v, words]) => { el("p", c, v + ":  " + words); });
+  el("button", c, "Next: listen and tap").onclick = () => { if (recorder) { status.textContent = "Stop the recording first."; scrollTo(0, 0); return; } at = 0; show(); };
+  scrollTo(0, 0);
+}
+
+function fileName(ext) { return "phonics-" + student.replace(/[^\p{L}\p{N}]+/gu, "-") + "." + ext; }
+
+async function toMp3(blob) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
+  ctx.close();
+  const data = audio.getChannelData(0), pcm = new Int16Array(data.length);
+  for (let i = 0; i < data.length; i++) pcm[i] = Math.max(-1, Math.min(1, data[i])) * 32767;
+  const enc = new lamejs.Mp3Encoder(1, audio.sampleRate, 96), parts = [];
+  for (let i = 0; i < pcm.length; i += 1152) { const b = enc.encodeBuffer(pcm.subarray(i, i + 1152)); if (b.length) parts.push(new Uint8Array(b)); }
+  parts.push(new Uint8Array(enc.flush()));
+  return new File(parts, fileName("mp3"), { type: "audio/mpeg" });
+}
+
+function saveButtons(parent) {
+  const a = el("a", parent, "⬇️ Save the recording", "btn");
+  a.href = URL.createObjectURL(recording); a.download = recording.name;
+  if (navigator.canShare && navigator.canShare({ files: [recording] })) {
+    el("button", parent, "📤 Send the recording", "alt").onclick = () => navigator.share({ files: [recording], title: recording.name }).catch(() => {});
+  }
+}
+
+// ---------- tap questions ----------
+function show() {
+  if (at >= Q.length) { result(); return; }
+  const q = Q[at];
+  m.innerHTML = "";
+  const c = el("div", m, "", "card");
+  el("p", c, PARTS[q.part] + " · " + (at + 1) + " of " + Q.length, "muted");
+  el("p", c, q.ask);
+  if (q.pic) el("div", c, q.pic, "pic");
+  el("button", c, "🔊 Listen again", "alt").onclick = () => say(q.say);
+  const done = value => { given[at] = value; at++; show(); };
+  if (q.spell) {
+    let word = "";
+    const slots = el("div", c, "", "slots");
+    const draw = () => { slots.textContent = (word + "___").slice(0, 3); };
+    draw();
+    const g = el("div", c, "", "grid three");
+    q.choices.forEach(l => { el("button", g, l).onclick = () => { if (word.length < 3) { word += l; draw(); } }; });
+    el("button", c, "⌫ Erase", "alt").onclick = () => { word = word.slice(0, -1); draw(); };
+    el("button", c, "Next").onclick = () => done(word);
+  } else {
+    const g = el("div", c, "", "grid" + (q.choices.length === 5 ? " three" : ""));
+    q.choices.forEach(choice => { el("button", g, choice).onclick = () => done(choice); });
+    el("button", c, "I don't know", "alt").onclick = () => done("");
+  }
+  scrollTo(0, 0);
+  say(q.say);
+}
+
+function result() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  const scores = PARTS.map((name, p) => {
+    const ids = Q.map((q, i) => i).filter(i => Q[i].part === p);
+    return name + ": " + ids.filter(i => given[i] === Q[i].answer).length + " of " + ids.length;
+  });
+  const missed = ABC.filter((l, i) => given[i] !== l).join(" ");
+  if (missed) scores.push("Letters to practise: " + missed);
+  m.innerHTML = "";
+  const c = el("div", m, "", "card");
+  el("div", c, "🌟", "pic");
+  el("h2", c, "Well done, " + student + "!");
+  scores.forEach(s => el("p", c, s));
+  const send = el("a", c, "✉️ Email the result to the school", "btn");
+  send.href = "mailto:americanschoolagadir@gmail.com?subject=" + encodeURIComponent("Phonics test K: " + student) +
+    "&body=" + encodeURIComponent("Student: " + student + "\nBirthdate: " + birth + "\n\n" + scores.join("\n") + "\n\nPlease attach the voice recording to this email.");
+  if (recording) saveButtons(c); else el("p", c, "No voice recording was made.", "muted");
+  el("p", c, "This is a guide. AGI checks the recording and confirms the result.", "muted");
+  el("button", c, "New student", "alt").onclick = () => location.reload();
+  scrollTo(0, 0);
+}
+
+intro();
+</script>
+</body>
+</html>

@@ -45,12 +45,12 @@ function hasLink(link?: CardLink | null) {
   return link.type === "reference" ? Boolean(link.reference?.value) : Boolean(link.url)
 }
 
-const englishAssignments = {
+const englishAssignments: NonNullable<CardsBlockProps["cards"]>[number] = {
   id: "english-assignments",
   title: "Assignments",
   text: "English, public speaking and computers: pick one, do it online or print it.",
   icon: "book-open",
-  link: { type: "custom" as const, url: "/english-assignments.html", label: "Choose an assignment" },
+  link: { type: "custom", url: "/english-assignments.html", label: "Choose an assignment" },
 }
 
 export function CardsComponent(props: CardsBlockProps) {

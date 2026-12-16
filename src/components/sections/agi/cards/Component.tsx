@@ -48,7 +48,7 @@ function hasLink(link?: CardLink | null) {
 const englishAssignments: NonNullable<CardsBlockProps["cards"]>[number] = {
   id: "english-assignments",
   title: "Assignments",
-  text: "English, public speaking and computers: pick one, do it online or print it.",
+  text: "English, public speaking, computers and biology: pick one, do it online or print it.",
   icon: "book-open",
   link: { type: "custom", url: "/english-assignments.html", label: "Choose an assignment" },
 }

@@ -8,8 +8,8 @@ h1{margin:0;font:700 1.6rem Georgia,serif;color:#14284b}h2{margin:0 0 8px;font-s
 .sch{color:#8a6a14;font-weight:600}
 label{display:block;font-weight:600;margin-top:10px}
 input,select,textarea{width:100%;font:inherit;padding:9px;border:1px solid #b9b3a5;border-radius:8px;background:#fff;color:#1b2333}
-textarea{min-height:420px;line-height:2;font-family:"Times New Roman",serif;font-size:17px;resize:vertical}
-#refs{min-height:110px}
+textarea{line-height:2;font-family:"Times New Roman",serif;font-size:17px;resize:vertical}
+
 button{font:inherit;font-weight:600;padding:10px 14px;border-radius:8px;border:1px solid #14284b;background:#14284b;color:#fff;margin:8px 6px 0 0;cursor:pointer}
 button.alt{background:#fff;color:#14284b}
 table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{border:1px solid #888;padding:6px;text-align:left;vertical-align:top}
@@ -22,67 +22,69 @@ section{border:0;border-radius:0;padding:0;background:none}.noprint{display:none
 #rubricbox{break-before:page}
 #rub thead{display:table-header-group}#rub tr{display:table-row;break-inside:avoid}#rub th,#rub td{display:table-cell}#rub td::before{content:none}
 body.essay #paper{display:block}body.blankp #blank{display:block}body.essay #intro,body.essay #rubricbox{display:none}
-#pe,#pr{white-space:pre-wrap;line-height:2}
+.pv{white-space:pre-wrap;line-height:2}
 .line{border-bottom:1px solid #999;height:9mm}
 }
+#paper h3{margin:14px 0 4px}
 </style></head><body><main>
-<p class="noprint"><a href="/english-assignments.html">← All English assignments</a></p>
+<p class="noprint"><a href="/english-assignments.html">← All assignments</a></p>
 <section id="intro">
 <div class="sch">American Group International (AGI) · High School</div>
 <h1><span id="course">English 145</span> · Assignment 1: Argument Essay</h1>
 <div class="noprint"><label for="c">Your course</label><select id="c"><option>English 145</option><option>English 150</option><option>English 155</option><option>English 160</option></select></div>
 <h2 style="margin-top:14px">Directions</h2>
-<p>Write a well-developed <b>argument essay</b> on <b>one</b> of the topics below, using what you have learned in this course.</p>
-<ul><li>Do corporations have a social responsibility beyond just obeying the law?</li><li>Should government services be privatized?</li><li>The minimum wage</li><li>National healthcare</li><li>Electronic surveillance and privacy at work</li><li>Distance education or traditional education</li><li>Internet privacy</li><li>PC or Mac</li><li>Should there be an Internet sales tax?</li></ul>
-<ul><li>Length: 2 to 3 double-spaced pages (about 550–825 words).</li>
-<li>Write in complete sentences with correct spelling and grammar.</li>
-<li>You may write from your own knowledge and experience. If you use outside sources, cite them in APA format.</li>
-<li>Save a copy of your work before you hand it in to your teacher.</li>
-<li class="noprint">If you type here, a <b>writing record</b> prints with your essay for your teacher: time spent typing, and how much text was pasted or inserted.</li></ul>
+<p>Write a well-developed <b>argument essay</b> on <b>one</b> of the topics below, using what you have learned in this course.</p><ul><li>Do corporations have a social responsibility beyond just obeying the law?</li><li>Should government services be privatized?</li><li>The minimum wage</li><li>National healthcare</li><li>Electronic surveillance and privacy at work</li><li>Distance education or traditional education</li><li>Internet privacy</li><li>PC or Mac</li><li>Should there be an Internet sales tax?</li></ul><ul><li>Length: 2 to 3 double-spaced pages (about 550–825 words).</li><li>Write in complete sentences with correct spelling and grammar.</li><li>You may write from your own knowledge and experience. If you use outside sources, cite them in APA format.</li><li>Save a copy of your work before you hand it in to your teacher.</li></ul>
+<p class="noprint">If you type here, a <b>writing record</b> prints with your work for your teacher: time spent typing, and how much text was pasted or inserted.</p>
 </section>
-
 <section class="noprint">
-<h2>Write your essay online</h2>
+<h2>Do your assignment online</h2>
 <label for="name">Student name</label><input id="name" autocomplete="name">
 <label for="grade">Grade</label><input id="grade">
 <label for="date">Date</label><input id="date" type="date">
-<label for="topic">Topic</label><select id="topic"><option value="">Choose one topic</option><option>Do corporations have a social responsibility beyond just obeying the law?</option><option>Should government services be privatized?</option><option>The minimum wage</option><option>National healthcare</option><option>Electronic surveillance and privacy at work</option><option>Distance education or traditional education</option><option>Internet privacy</option><option>PC or Mac</option><option>Should there be an Internet sales tax?</option></select>
-<label for="title">Essay title</label><input id="title">
-<label for="essay">Essay</label><textarea id="essay" placeholder="Introduction with your thesis, body paragraphs with evidence, the other side and your answer to it, conclusion."></textarea>
-<div id="count" aria-live="polite">0 words</div>
-<label for="refs">References (APA), if used</label><textarea id="refs"></textarea>
-<button id="pessay">Print / save my essay as PDF</button>
+<label for="topic">Topic</label><select id="topic"><option value="">Choose one topic</option><option>Do corporations have a social responsibility beyond just obeying the law?</option><option>Should government services be privatized?</option><option>The minimum wage</option><option>National healthcare</option><option>Electronic surveillance and privacy at work</option><option>Distance education or traditional education</option><option>Internet privacy</option><option>PC or Mac</option><option>Should there be an Internet sales tax?</option></select><label for="title">Essay title</label><input id="title"><label for="essay">Essay</label><textarea id="essay" style="min-height:420px" placeholder="Introduction with your thesis, body paragraphs with evidence, the other side and your answer to it, conclusion."></textarea><label for="refs">References (APA), if used</label><textarea id="refs" style="min-height:110px" placeholder=""></textarea>
+<div id="count" aria-live="polite"></div>
+<button id="pessay">Print / save my work as PDF</button>
 <button class="alt" id="pblank">Print blank assignment</button>
 <button class="alt" id="clear">Clear for a new student</button>
-<div id="saved">Your work is saved on this device as you type. Write your essay on the same device from start to finish.</div>
+<div id="saved">Your work is saved on this device as you type. Use the same device from start to finish.</div>
 </section>
-
-<section id="paper"><p id="ph"></p><h2 id="pt" style="text-align:center"></h2><div id="pe"></div><div id="prw"><h2 style="text-align:center;margin-top:24px">References</h2><div id="pr"></div></div><p id="rec" style="margin-top:24px;border:1px solid #000;padding:8px"></p></section>
-
-<section id="blank"><p>Name: ____________________ &nbsp; Grade: ______ &nbsp; Date: ____________</p><p>Topic: ________________________________________________</p><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></section>
-
+<section id="paper"></section>
+<section id="blank"><p>Name: ____________________ &nbsp; Grade: ______ &nbsp; Date: ____________</p><p>Topic: ____________________________________________</p><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></section>
 <section id="rubricbox"><h2>Grading rubric (100 points)</h2>
-<table id="rub"><thead><tr><th>Category</th><th>Exemplary</th><th>Satisfactory</th><th>Unsatisfactory</th><th>Unacceptable</th></tr></thead><tbody><tr><th>Concept of argumentation (15)</th><td data-h="Exemplary"><b>15 pts</b><br>Excellent understanding of argumentation</td><td data-h="Satisfactory"><b>12 pts</b><br>Adequate understanding of argumentation</td><td data-h="Unsatisfactory"><b>8 pts</b><br>Weak understanding of argumentation</td><td data-h="Unacceptable"><b>5 pts</b><br>Little understanding of argumentation</td></tr><tr><th>Purpose or thesis statement (10)</th><td data-h="Exemplary"><b>10 pts</b><br>Thesis is crystal clear</td><td data-h="Satisfactory"><b>8 pts</b><br>Thesis is good to adequate</td><td data-h="Unsatisfactory"><b>5 pts</b><br>Thesis is poorly expressed</td><td data-h="Unacceptable"><b>0 pts</b><br>No thesis expressed</td></tr><tr><th>Paragraph development (35)</th><td data-h="Exemplary"><b>35 pts</b><br>Excellent support, topic sentences and coherence</td><td data-h="Satisfactory"><b>28 pts</b><br>Good to adequate support, topic sentences and coherence</td><td data-h="Unsatisfactory"><b>15 pts</b><br>Weak support, topic sentences and coherence</td><td data-h="Unacceptable"><b>0 pts</b><br>Totally inadequate support, topic sentences and coherence</td></tr><tr><th>Organization and transitions (20)</th><td data-h="Exemplary"><b>20 pts</b><br>Excellent organization with a variety of thoughtful transitions</td><td data-h="Satisfactory"><b>15 pts</b><br>Adequate organization with a variety of appropriate transitions</td><td data-h="Unsatisfactory"><b>8 pts</b><br>Poorly organized; may include a few effective transitions</td><td data-h="Unacceptable"><b>0 pts</b><br>Disorganized; no effective transitions</td></tr><tr><th>Grammar and mechanics (20)</th><td data-h="Exemplary"><b>20 pts</b><br>No grammar or spelling errors</td><td data-h="Satisfactory"><b>15 pts</b><br>1 grammar or spelling error</td><td data-h="Unsatisfactory"><b>10 pts</b><br>2 grammar or spelling errors</td><td data-h="Unacceptable"><b>5 pts</b><br>More than 2 grammar or spelling errors</td></tr></tbody></table>
+<table id="rub"><thead><tr><th>Category</th><th>Exemplary</th><th>Satisfactory</th><th>Unsatisfactory</th><th>Unacceptable</th></tr></thead><tbody><tr><th>Concept of argument (15)</th><td data-h="Exemplary"><b>15 pts</b><br>Excellent understanding of argument</td><td data-h="Satisfactory"><b>12 pts</b><br>Adequate understanding of argument</td><td data-h="Unsatisfactory"><b>8 pts</b><br>Weak understanding of argument</td><td data-h="Unacceptable"><b>5 pts</b><br>Little understanding of argument</td></tr><tr><th>Purpose or thesis statement (10)</th><td data-h="Exemplary"><b>10 pts</b><br>Thesis is crystal clear</td><td data-h="Satisfactory"><b>8 pts</b><br>Thesis is good to adequate</td><td data-h="Unsatisfactory"><b>5 pts</b><br>Thesis is poorly expressed</td><td data-h="Unacceptable"><b>0 pts</b><br>No thesis expressed</td></tr><tr><th>Paragraph development (35)</th><td data-h="Exemplary"><b>35 pts</b><br>Excellent support, topic sentences and coherence</td><td data-h="Satisfactory"><b>28 pts</b><br>Good to adequate support, topic sentences and coherence</td><td data-h="Unsatisfactory"><b>15 pts</b><br>Weak support, topic sentences and coherence</td><td data-h="Unacceptable"><b>0 pts</b><br>Totally inadequate support, topic sentences and coherence</td></tr><tr><th>Organization and transitions (20)</th><td data-h="Exemplary"><b>20 pts</b><br>Excellent organization with a variety of thoughtful transitions</td><td data-h="Satisfactory"><b>15 pts</b><br>Adequate organization with a variety of appropriate transitions</td><td data-h="Unsatisfactory"><b>8 pts</b><br>Poorly organized; may include a few effective transitions</td><td data-h="Unacceptable"><b>0 pts</b><br>Disorganized; no effective transitions</td></tr><tr><th>Grammar and mechanics (20)</th><td data-h="Exemplary"><b>20 pts</b><br>No grammar or spelling errors</td><td data-h="Satisfactory"><b>15 pts</b><br>1 grammar or spelling error</td><td data-h="Unsatisfactory"><b>10 pts</b><br>2 grammar or spelling errors</td><td data-h="Unacceptable"><b>5 pts</b><br>More than 2 grammar or spelling errors</td></tr></tbody></table>
 <p>Student: ____________________ &nbsp; Score: ______ / 100<br>Teacher comments:<br><br>______________________________________________<br><br>______________________________________________</p>
 </section>
 </main>
 <script>
-const $=id=>document.getElementById(id),F=['c','name','grade','date','topic','title','essay','refs'],K='agi-eng-a1';
-let R={secs:0,pastes:0,pasted:0,start:''},last=0,len=0;
+const $=id=>document.getElementById(id),F=["c", "name", "grade", "date", "topic", "title", "essay", "refs"],M=[["select", "topic", "Topic"], ["line", "title", "Essay title"], ["area", "essay", "Essay"], ["area", "refs", "References (APA), if used"]],K='agi-eng-a1',WORDS=[550, 825, "essayonly"],TITLE="Assignment 1: Argument Essay",COURSE="English 145";
+let R={secs:0,pastes:0,pasted:0,start:''},last=0,len={};
 try{const s=JSON.parse(localStorage.getItem(K)||'{}');F.forEach(f=>{if(s[f])$(f).value=s[f]});Object.assign(R,s.rec)}catch(e){}
-function up(){$('course').textContent=$('c').value;const n=($('essay').value.trim().match(/\S+/g)||[]).length;
-$('count').textContent=n+' words'+(n<550?' (aim for at least 550)':n>825?' (over the 3-page limit)':' (good length)')}
-len=$('essay').value.length;
-$('essay').addEventListener('input',e=>{const v=$('essay').value.length,d=v-len,now=Date.now();len=v;
+const course=()=>$('c')?$('c').value:COURSE;
+const areas=[...document.querySelectorAll('textarea')];
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+function up(){$('course').textContent=course();
+if(WORDS){const n=words($('essay').value);$('count').textContent=n+' words'+(n<WORDS[0]?' (aim for at least '+WORDS[0]+')':n>WORDS[1]?' (over the 3-page limit)':' (good length)')}
+else $('count').textContent=areas.reduce((a,t)=>a+words(t.value),0)+' words'}
+function save(){try{localStorage.setItem(K,JSON.stringify({...Object.fromEntries(F.map(f=>[f,$(f).value])),rec:R}))}catch(e){$('saved').textContent='This device cannot save automatically. Keep your own copy.'}}
+areas.forEach(t=>{len[t.id]=t.value.length;t.addEventListener('input',e=>{const v=t.value.length,d=v-len[t.id],now=Date.now();len[t.id]=v;
 if(!R.start)R.start=new Date().toISOString().slice(0,10);
 if(/Paste|Drop/.test(e.inputType||'')||d>40){R.pastes++;R.pasted+=Math.max(d,0)}
-else{if(last&&now-last<30000)R.secs+=(now-last)/1000;last=now}});
-document.addEventListener('input',()=>{up();try{localStorage.setItem(K,JSON.stringify({...Object.fromEntries(F.map(f=>[f,$(f).value])),rec:R}))}catch(e){$('saved').textContent='This device cannot save automatically. Keep your own copy.'}});
-function pr(cls){document.body.className=cls;window.print()}
-$('pessay').onclick=()=>{$('ph').innerText=[$('name').value,'Grade '+$('grade').value,$('c').value+' · Assignment 1',$('date').value,'Topic: '+$('topic').value].join('\n');$('pt').textContent=$('title').value;$('pe').textContent=$('essay').value;$('pr').textContent=$('refs').value;
-$('rec').textContent='Writing record: started '+(R.start||'not recorded')+'. Time typing: about '+Math.round(R.secs/60)+' min. Text pasted or inserted: '+R.pastes+' time(s), '+R.pasted+' characters, out of '+$('essay').value.length+' in the essay.';$('prw').style.display=$('refs').value.trim()?'':'none';pr('essay')};
-$('clear').onclick=()=>{if(!confirm('Erase the essay and writing record on this device?'))return;try{localStorage.removeItem(K)}catch(e){}location.reload()};
+else{if(last&&now-last<30000)R.secs+=(now-last)/1000;last=now}})});
+document.addEventListener('input',()=>{up();save()});
+function pr(c){document.body.className=c;window.print()}
+$('pessay').onclick=()=>{const P=$('paper');P.textContent='';
+const add=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;P.appendChild(e);return e};
+add('p',[$('name').value,'Grade '+$('grade').value,course()+' · '+TITLE,$('date').value].join('\n'),'pv');
+M.forEach(([type,id,label])=>{if(type==='head')return add('h3',label);const v=$(id).value;
+if(type==='select')return add('p','Topic: '+v);
+if(id==='title')return add('h2',v).style.textAlign='center';
+if(id==='refs'&&!v.trim())return;
+if(id!=='essay')add('h3',label);add('div',v,'pv')});
+const total=areas.reduce((a,t)=>a+t.value.length,0);
+add('p','Writing record: started '+(R.start||'not recorded')+'. Time typing: about '+Math.round(R.secs/60)+' min. Text pasted or inserted: '+R.pastes+' time(s), '+R.pasted+' characters, out of '+total+' characters written.').style.cssText='margin-top:24px;border:1px solid #000;padding:8px';
+pr('essay')};
 $('pblank').onclick=()=>pr('blankp');
+$('clear').onclick=()=>{if(!confirm('Erase the work and writing record on this device?'))return;try{localStorage.removeItem(K)}catch(e){}location.reload()};
 window.onafterprint=()=>document.body.className='';
 up();
 </script></body></html>

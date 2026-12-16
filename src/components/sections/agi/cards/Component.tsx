@@ -47,8 +47,8 @@ function hasLink(link?: CardLink | null) {
 
 const englishAssignments = {
   id: "english-assignments",
-  title: "English Assignments",
-  text: "English 145, 150, 155 and 160: pick an assignment, write it online or print it.",
+  title: "Assignments",
+  text: "English, public speaking and computers: pick one, do it online or print it.",
   icon: "book-open",
   link: { type: "custom" as const, url: "/english-assignments.html", label: "Choose an assignment" },
 }

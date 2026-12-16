@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Irregular Verbs Practice | Anglia Morocco</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui,sans-serif;margin:0;background:#f6f5f1;color:#0a2540}
+main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:8px 0}a{color:#1d4ed8}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+select,button,input{font:inherit;border-radius:8px;border:1px solid #b8c2d0;padding:9px;background:#fff}
+button{background:#0a3161;color:#fff;border-color:#0a3161;cursor:pointer}button.alt{background:#fff;color:#0a3161}
+.row{display:grid;grid-template-columns:96px 1fr 1fr;gap:8px;align-items:start;background:#fff;border-radius:10px;padding:8px;margin:6px 0}
+.row b{padding-top:9px;overflow-wrap:anywhere}.row input{width:100%;min-width:0}
+.head{background:none;font-weight:700;padding-bottom:0}
+.ok{border-color:#15803d!important;background:#ecfdf3!important}.no{border-color:#b91c1c!important;background:#fef2f2!important}
+small{display:block;color:#b91c1c;min-height:0}#score{font-weight:700;font-size:1.15rem}
+.line{display:none}
+@media print{body{background:#fff;font-size:13px}.bar,#score,.back,input,small{display:none}.line{display:block;border-bottom:1px solid #000;height:20px}.row{padding:2px 0;margin:0;break-inside:avoid;gap:28px}.row b{padding-top:2px}}
+</style></head><body><main>
+<p class="back"><a href="/anglia">← Anglia Morocco</a></p>
+<h1>Irregular Verbs Practice</h1>
+<p>Write down the correct form of the irregular verbs: the past simple and the past participle.</p>
+<div class="bar">
+<select id="set" aria-label="Verb list"><option value="sheet">Class list (30 verbs)</option><option value="all">All verbs</option></select>
+<select id="num" aria-label="How many"><option value="10">10 verbs</option><option value="20">20 verbs</option><option value="30" selected>30 verbs</option></select>
+<button id="new">New practice</button><button class="alt" id="print">Print worksheet</button></div>
+<div class="row head"><span>Verb</span><span>Past simple</span><span>Past participle</span></div>
+<div id="list"></div>
+<div class="bar"><button id="check">Check my answers</button><button class="alt" id="show">Show answers</button></div>
+<p id="score" role="status"></p>
+</main><script>
+const SHEET="break broke broken,ride rode ridden,cut cut cut,shake shook shaken,blow blew blown,run ran run,choose chose chosen,send sent sent,pay paid paid,lose lost lost,drive drove driven,sing sang sung,teach taught taught,forget forgot forgotten/forgot,bring brought brought,hear heard heard,tell told told,fall fell fallen,lay laid laid,write wrote written,take took taken,hold held held,forgive forgave forgiven,leave left left,freeze froze frozen,tear tore torn,hide hid hidden/hid,steal stole stolen,do did done,bite bit bitten/bit";
+const MORE="be was/were been,become became become,begin began begun,build built built,buy bought bought,catch caught caught,come came come,draw drew drawn,drink drank drunk,eat ate eaten,feel felt felt,fight fought fought,find found found,fly flew flown,get got got/gotten,give gave given,go went gone,grow grew grown,have had had,keep kept kept,know knew known,make made made,meet met met,put put put,read read read,ring rang rung,say said said,see saw seen,sell sold sold,sit sat sat,sleep slept slept,speak spoke spoken,stand stood stood,swim swam swum,think thought thought,throw threw thrown,understand understood understood,wake woke woken,wear wore worn,win won won";
+const parse=s=>s.split(",").map(v=>v.split(" "));
+const $=id=>document.getElementById(id);let cur=[];
+function make(){const set=$("set").value,pool=parse(set==="all"?SHEET+","+MORE:SHEET);const n=+$("num").value;
+ const shuffled=pool.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ cur=(set==="sheet"&&n===30)?pool:shuffled.slice(0,n);
+ $("list").innerHTML=cur.map((v,i)=>`<div class="row"><b>${i+1}. ${v[0]}</b>`+[1,2].map(k=>`<div><input data-a="${v[k]}" aria-label="${v[0]}, ${k==1?"past simple":"past participle"}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><small></small><span class="line"></span></div>`).join("")+`</div>`).join("");
+ $("score").textContent="";}
+function mark(reveal){let good=0;const all=[...document.querySelectorAll("#list input")];
+ all.forEach(i=>{const a=i.dataset.a,val=i.value.trim().toLowerCase().replace(/\s+/g,"");const ok=a.split("/").includes(val)||val===a;
+  i.className=ok?"ok":"no";if(ok)good++;i.nextElementSibling.textContent=(!ok&&reveal)?a.replace("/"," or "):"";});
+ $("score").textContent=`Score: ${good} / ${all.length}`+(good===all.length?" – well done!":"");}
+$("new").onclick=make;$("set").onchange=make;$("num").onchange=make;
+$("check").onclick=()=>mark(false);$("show").onclick=()=>mark(true);$("print").onclick=()=>print();
+make();
+</script></body></html>

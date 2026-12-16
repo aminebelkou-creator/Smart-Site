@@ -53,11 +53,31 @@ const englishAssignments: NonNullable<CardsBlockProps["cards"]>[number] = {
   link: { type: "custom", url: "/english-assignments.html", label: "Choose an assignment" },
 }
 
+const businessMathCards: NonNullable<CardsBlockProps["cards"]> = [
+  {
+    id: "business-math-10-week",
+    title: "English Business Math",
+    text: "10 weeks with weekly tests and a final assessment, with transcript.",
+    link: { type: "custom", newTab: true, url: "https://agi-business-math-course.americanschoolagadir.workers.dev/", label: "Start the course" },
+  },
+  {
+    id: "business-math-m160",
+    title: "Grade 12 Business Math (M160)",
+    text: "1 credit, two 18-week semesters, with quizzes, tests, exams and transcript.",
+    link: { type: "custom", newTab: true, url: "https://agi-m160-business-math-course.americanschoolagadir.workers.dev/", label: "Start the course" },
+  },
+]
+
 export function CardsComponent(props: CardsBlockProps) {
   const { kicker, heading, intro, columns, style, cards, moreLink, sectionSettings } = props
   const variant = style ?? "boxed"
   // The student tools grid (the one with Typing Practice) also lists the English assignments.
-  const items = cards?.some((c) => c.link?.url === "/typing-practice.html") ? [...cards, englishAssignments] : cards
+  // The free courses list (the one with Keyboarding and Typing) also lists the two business math courses.
+  const items = cards?.some((c) => c.link?.url === "/typing-practice.html")
+    ? [...cards, englishAssignments]
+    : cards?.some((c) => c.link?.url?.includes("agi-typing-course."))
+      ? [...cards, ...businessMathCards]
+      : cards
 
   return (
     <Section sectionSettings={sectionSettings ?? undefined} containerClassName="agi-block">

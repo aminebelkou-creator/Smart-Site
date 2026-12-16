@@ -45,16 +45,26 @@ function hasLink(link?: CardLink | null) {
   return link.type === "reference" ? Boolean(link.reference?.value) : Boolean(link.url)
 }
 
+const englishAssignments = {
+  id: "english-assignments",
+  title: "English Assignments",
+  text: "English 145, 150, 155 and 160: pick an assignment, write it online or print it.",
+  icon: "book-open",
+  link: { type: "custom" as const, url: "/english-assignments.html", label: "Choose an assignment" },
+}
+
 export function CardsComponent(props: CardsBlockProps) {
   const { kicker, heading, intro, columns, style, cards, moreLink, sectionSettings } = props
   const variant = style ?? "boxed"
+  // The student tools grid (the one with Typing Practice) also lists the English assignments.
+  const items = cards?.some((c) => c.link?.url === "/typing-practice.html") ? [...cards, englishAssignments] : cards
 
   return (
     <Section sectionSettings={sectionSettings ?? undefined} containerClassName="agi-block">
       <SectionIntro kicker={kicker} heading={heading} intro={intro} />
-      {cards?.length ? (
+      {items?.length ? (
         <ul className={`agi-cards agi-cards--${variant} grid grid-cols-1 ${columnClass[columns ?? "3"]}`}>
-          {cards.map((card, index) =>
+          {items.map((card, index) =>
             variant === "logos" ? (
               <li key={card.id ?? index} className="agi-card agi-logo" title={card.title}>
                 {card.image && typeof card.image === "object" ? (

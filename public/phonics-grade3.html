@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 3 Phonics Test | American Group International</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.45 system-ui,sans-serif;background:#f4f7fb;color:#14223a}
+header{background:#0A3161;color:#fff;padding:14px;text-align:center}
+header img{width:56px}
+h1{font-size:1.3rem;margin:6px 0 0}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid #dde4ee;border-radius:14px;padding:16px;margin-bottom:14px;text-align:center}
+label{display:block;text-align:left;font-weight:600;margin:10px 0}
+input{display:block;width:100%;font:inherit;padding:10px;border:1px solid #cfd9e8;border-radius:8px}
+button,.btn{display:block;width:100%;border:0;border-radius:10px;background:#1681c4;color:#fff;font:600 1.05rem system-ui,sans-serif;padding:14px;margin:10px 0;cursor:pointer;text-align:center;text-decoration:none}
+button.alt{background:#e8f0fa;color:#0A3161}
+button.rec{background:#B22234}
+.pic{font-size:5rem;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid button{margin:0;background:#fff;color:#0A3161;border:2px solid #cfd9e8;font-size:2.2rem;min-height:84px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.chart{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chart div{border:1px solid #cfd9e8;border-radius:10px;padding:8px 2px}
+.chart b{display:block;font-size:1.7rem}
+.chart span{font-size:2rem}
+.chart small{display:block;color:#5b6b83}
+.slots{font-size:2.6rem;letter-spacing:.3em;min-height:64px;font-weight:700}
+.muted{color:#5b6b83;font-size:.92rem}
+.err{color:#B22234}
+.big{font-size:clamp(2.4rem,11vw,4.5rem);font-weight:700;margin:28px 0;overflow-wrap:anywhere}
+.marks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.ok{background:#1d7a46}
+</style>
+</head>
+<body>
+<header><img alt="American Group International" src="/agi-seal.webp"><h1>Phonics Test</h1><div>Grade 3 · Basic Phonics Skills</div></header>
+<main id="m"></main>
+<script src="/phonics-lame.min.js"></script>
+<script>
+"use strict";
+const m = document.getElementById("m");
+const el = (tag, parent, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; parent.appendChild(e); return e; };
+const SECTIONS = [
+  ["Consonant sounds", "Say the sound.", "m s f l r n h v w z b c d g p t j k y x q"],
+  ["Consonant digraphs", "Say the sound.", "sh th ch wh"],
+  ["Short vowel sounds", "Say the short sound.", "i o a u e"],
+  ["Short vowel words", "Read the word.", "map rip met rub mop lip lot zap fell nut"],
+  ["Blends", "Read the word.", "left must frog flip snack"],
+  ["Final -e", "Read the word.", "fine rope rake cute kite"],
+  ["Long vowels", "Read the word.", "soap leak pain feed ray"],
+  ["R-controlled", "Read the word.", "burn fork dirt part serve"],
+  ["Other vowel sounds", "Read the word.", "coin soon round lawn foot"],
+  ["Inflections", "Read the word.", "filled letting rested passes licked"],
+  ["2 syllables", "Read the word.", "silent ladder napkin polite cactus"],
+  ["Affixes", "Read the word.", "distrust useful unfair hardship nonsense"],
+  ["3–4 syllables", "Read the word.", "volcano potato electric respectfully transportation"]
+];
+const Q = [];
+SECTIONS.forEach(([, ask, items], s) => items.split(" ").forEach(item => Q.push({ s, ask, item })));
+let student = "", at = 0, recording = null, recorder = null, chunks = [];
+const marks = [];
+addEventListener("beforeunload", e => { if (at > 0) e.preventDefault(); });
+
+function intro() {
+  m.innerHTML = "";
+  const c = el("div", m, "", "card");
+  el("p", c, "For a teacher or parent with the child. The child reads each one aloud. You tap Correct or Missed. Do not say it for them.");
+  const l = el("label", c, "Student name"); const name = el("input", l); name.type = "text";
+  const r = el("label", c); const box = el("input", r); box.type = "checkbox"; box.checked = true; box.style.cssText = "display:inline;width:auto;margin-right:8px"; r.append("Record the child's voice (MP3)");
+  el("p", c, "Nothing is saved on the website.", "muted");
+  const err = el("p", c, "", "err");
+  const go = el("button", c, "Start");
+  go.onclick = async () => {
+    student = name.value.trim();
+    if (!student) { err.textContent = "Please enter the student name."; return; }
+    go.disabled = true;
+    if (box.checked && !recorder) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = e => chunks.push(e.data);
+        recorder.start();
+      } catch (e) {
+        err.textContent = "The microphone is not available. Press Start again to go on without recording.";
+        box.checked = false; go.disabled = false; return;
+      }
+    }
+    show();
+  };
+}
+
+function show() {
+  if (at >= Q.length) { finish(); return; }
+  const q = Q[at];
+  m.innerHTML = "";
+  const c = el("div", m, "", "card");
+  el("p", c, SECTIONS[q.s][0] + " · " + (at + 1) + " of " + Q.length + (recorder ? " · 🔴 recording" : ""), "muted");
+  el("p", c, q.ask);
+  el("div", c, q.item, "big");
+  const g = el("div", c, "", "marks");
+  const mark = ok => () => { marks[at] = ok; at++; show(); };
+  el("button", g, "✓ Correct", "ok").onclick = mark(true);
+  el("button", g, "✗ Missed", "rec").onclick = mark(false);
+  if (at > 0) el("button", c, "← Back", "alt").onclick = () => { at--; show(); };
+  scrollTo(0, 0);
+}
+
+function fileName(ext) { return "phonics-" + student.replace(/[^\p{L}\p{N}]+/gu, "-") + "." + ext; }
+
+async function toMp3(blob) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
+  ctx.close();
+  const data = audio.getChannelData(0), pcm = new Int16Array(data.length);
+  for (let i = 0; i < data.length; i++) pcm[i] = Math.max(-1, Math.min(1, data[i])) * 32767;
+  const enc = new lamejs.Mp3Encoder(1, audio.sampleRate, 96), parts = [];
+  for (let i = 0; i < pcm.length; i += 1152) { const b = enc.encodeBuffer(pcm.subarray(i, i + 1152)); if (b.length) parts.push(new Uint8Array(b)); }
+  parts.push(new Uint8Array(enc.flush()));
+  return new File(parts, fileName("mp3"), { type: "audio/mpeg" });
+}
+
+function saveButtons(parent) {
+  const a = el("a", parent, "⬇️ Save the recording", "btn");
+  a.href = URL.createObjectURL(recording); a.download = recording.name;
+  if (navigator.canShare && navigator.canShare({ files: [recording] })) {
+    el("button", parent, "📤 Send the recording", "alt").onclick = () => navigator.share({ files: [recording], title: recording.name }).catch(() => {});
+  }
+}
+
+
+function stopRecording() {
+  return new Promise(done => {
+    if (!recorder) return done();
+    recorder.onstop = async () => {
+      recorder.stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, { type: recorder.mimeType });
+      recorder = null;
+      try { recording = await toMp3(blob); }
+      catch (e) { recording = new File([blob], fileName(blob.type.includes("mp4") ? "m4a" : "webm"), { type: blob.type }); }
+      done();
+    };
+    recorder.stop();
+  });
+}
+
+async function finish() {
+  m.innerHTML = "";
+  el("p", el("div", m, "", "card"), "Preparing the result…");
+  await stopRecording();
+  const lines = SECTIONS.map(([name], s) => {
+    const ids = Q.map((q, i) => i).filter(i => Q[i].s === s);
+    const missed = ids.filter(i => !marks[i]).map(i => Q[i].item);
+    return name + ": " + (ids.length - missed.length) + "/" + ids.length + (missed.length ? " (missed: " + missed.join(", ") + ")" : "");
+  });
+  const total = "Total: " + marks.filter(Boolean).length + "/" + Q.length;
+  const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  m.innerHTML = "";
+  const c = el("div", m, "", "card");
+  el("h2", c, student);
+  el("p", c, date, "muted");
+  el("h2", c, total);
+  lines.forEach(s => el("p", c, s));
+  const send = el("a", c, "✉️ Email the result to the school", "btn");
+  send.href = "mailto:americanschoolagadir@gmail.com?subject=" + encodeURIComponent("Phonics test Grade 3: " + student) +
+    "&body=" + encodeURIComponent("Student: " + student + "\nDate: " + date + "\n" + total + "\n\n" + lines.join("\n") + (recording ? "\n\nPlease attach the voice recording to this email." : ""));
+  if (recording) saveButtons(c);
+  el("button", c, "New student", "alt").onclick = () => location.reload();
+  scrollTo(0, 0);
+}
+
+intro();
+</script>
+</body>
+</html>

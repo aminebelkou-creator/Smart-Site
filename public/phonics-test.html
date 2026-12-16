@@ -81,6 +81,8 @@ function intro() {
   m.innerHTML = "";
   const c = el("div", m, "", "card");
   el("p", c, "An adult sits with the child. Turn the sound on. Read the buttons if needed, but do not help with the answers.");
+  const g3 = el("a", c, "Grade 3 student? Open the Grade 3 test", "btn");
+  g3.href = "/phonics-grade3.html";
   const field = (label, type) => { const l = el("label", c, label); const i = el("input", l); i.type = type; return i; };
   const name = field("Student name", "text"), dob = field("Birthdate", "date");
   el("p", c, "Nothing is saved on the website. At the end you can email the result to the school.", "muted");

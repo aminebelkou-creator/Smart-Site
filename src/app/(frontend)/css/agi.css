@@ -1417,3 +1417,9 @@ section#cta {
 @media (prefers-reduced-motion: reduce) {
   .agi-yt__poster img, .agi-yt__play { transition: none; }
 }
+
+/* ---------- course list links: show them as blue links ---------- */
+#high-school-courses li a {
+  color: #1d4ed8 !important; text-decoration: underline !important; text-underline-offset: 3px;
+}
+#high-school-courses li a:hover { color: var(--agi-navy) !important; }

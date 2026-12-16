@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MLA and APA Citation Generator | American Group USA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.45 system-ui,sans-serif;background:#f4f7fb;color:#14223a}
+header{background:#0A3161;color:#fff;padding:14px;text-align:center}
+header img{width:56px}
+h1{font-size:1.3rem;margin:6px 0 0}
+h2{font-size:1.1rem;margin:0 0 8px}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid #dde4ee;border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:600;margin:10px 0}
+input,select,textarea{display:block;width:100%;font:inherit;padding:10px;border:1px solid #cfd9e8;border-radius:8px;background:#fff;color:inherit}
+input[type=checkbox]{display:inline;width:auto;margin-right:6px}
+button{width:100%;border:0;border-radius:10px;background:#1681c4;color:#fff;font:600 1rem system-ui,sans-serif;padding:13px;margin:6px 0;cursor:pointer}
+button.alt{background:#e8f0fa;color:#0A3161}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.author{margin-bottom:8px}
+.ref{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere;margin:0 0 10px}
+.muted{color:#5b6b83;font-size:.92rem}
+.hide{display:none}
+.entry{border-bottom:1px solid #e6ecf4;padding:8px 0}
+.entry button{width:auto;padding:4px 10px;font-size:.85rem}
+#paper h2{text-align:center}
+@media print{body{background:#fff;font:12pt/2 "Times New Roman",serif}header,.noprint{display:none}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><img alt="American Group USA" src="/agi-seal.webp"><h1>Citation Generator</h1><div>MLA 9th and APA 7th edition</div></header>
+<main>
+<form id="f" class="card noprint" autocomplete="off">
+  <div class="two">
+    <label>Style<select id="style"><option value="mla">MLA 9</option><option value="apa">APA 7</option></select></label>
+    <label>Source<select id="type">
+      <option value="book">Book</option><option value="journal">Journal article</option>
+      <option value="periodical">Magazine or newspaper</option><option value="web">Website</option>
+      <option value="encyclopedia">Encyclopedia</option><option value="video">Video or film</option>
+      <option value="tv">TV or radio program</option><option value="interview">Interview</option>
+    </select></label>
+  </div>
+  <h2 id="authorHead">Author(s)</h2>
+  <div id="authors"></div>
+  <button type="button" class="alt" id="addAuthor">+ Add another author</button>
+  <label><input type="checkbox" id="isOrg">The author is an organization</label>
+  <label data-for="all"><span id="titleLabel">Title</span><input id="title"></label>
+  <label data-for="journal periodical web encyclopedia video tv"><span id="containerLabel">Journal</span><input id="container"></label>
+  <div class="two" data-for="journal periodical">
+    <label>Volume<input id="volume"></label><label>Issue<input id="issue"></label>
+  </div>
+  <label data-for="book journal periodical encyclopedia">Pages (if given)<input id="pages" placeholder="36-37"></label>
+  <label data-for="book web encyclopedia video tv"><span id="publisherLabel">Publisher</span><input id="publisher"></label>
+  <label data-for="book journal periodical web encyclopedia video tv">Year<input id="year" inputmode="numeric" placeholder="2026"></label>
+  <div class="two" data-for="periodical web video tv interview">
+    <label>Month<select id="month"></select></label><label>Day<input id="day" inputmode="numeric"></label>
+  </div>
+  <label data-for="interview">Year of interview<input id="iyear" inputmode="numeric"></label>
+  <label data-for="journal periodical web encyclopedia video">Web address (URL) or DOI<input id="url" inputmode="url"></label>
+  <label data-for="web encyclopedia">Date you looked at it<input id="accessed" type="date"></label>
+  <label>Notes (for you, not printed in the list)<textarea id="notes" rows="2"></textarea></label>
+  <p class="muted">Type titles with the capitals your style needs. MLA: Capitalize the Main Words. APA: capital only for the first word and names.</p>
+  <button type="submit">Add to my list</button>
+</form>
+<div class="card noprint"><h2>Preview</h2><div id="preview" class="muted">Start typing above.</div><div id="intext" class="muted"></div></div>
+<div class="card" id="paper"><h2 id="listTitle">Works Cited</h2><div id="list"></div></div>
+<div class="noprint">
+  <button id="copy">Copy my list</button>
+  <button class="alt" id="print">Print or save as PDF</button>
+  <button class="alt" id="clear">Start a new list</button>
+  <p class="muted">Your list stays on this device only. Always check entries with your teacher's instructions.</p>
+</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MS=["Jan.","Feb.","Mar.","Apr.","May","June","July","Aug.","Sept.","Oct.","Nov.","Dec."];
+const F=["title","container","volume","issue","pages","publisher","year","month","day","iyear","url","accessed","notes"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const it=s=>s?"<i>"+esc(s)+"</i>":"";
+const dot=s=>{if(!s)return "";const t=s.replace(/<[^>]+>/g,"");return /[.?!]["”]?$/.test(t)?s:s+"."};
+const quoted=s=>s?"“"+esc(s)+(/[.?!]$/.test(s)?"":".")+"”":"";
+const join=(a,sep=", ")=>a.filter(Boolean).join(sep);
+const range=p=>p.replace(/^pp?\.\s*/i,"").replace(/\s*-+\s*/g,"–");
+const many=p=>/–|,/.test(p);
+const link=u=>u?esc(u):"";
+function fullUrl(u){if(!u)return "";if(/^10\./.test(u))return "https://doi.org/"+u;return u}
+
+$("month").innerHTML='<option value="">—</option>'+M.map((n,i)=>`<option value="${i+1}">${n}</option>`).join("");
+function addAuthor(){const d=document.createElement("div");d.className="two author";d.innerHTML='<input class="first" placeholder="First name(s)" aria-label="First name"><input class="last" placeholder="Last name" aria-label="Last name">';$("authors").appendChild(d)}
+function authors(){return [...document.querySelectorAll(".author")].map(d=>({f:d.querySelector(".first").value.trim(),l:d.querySelector(".last").value.trim()})).filter(a=>a.f||a.l).map(a=>a.l?a:{f:"",l:a.f})}
+
+const initials=f=>f.split(/\s+/).filter(Boolean).map(w=>w.split("-").map(p=>p[0].toUpperCase()+".").join("-")).join(" ");
+function apaNames(a,org){
+  if(org)return a.map(x=>esc(join([x.f,x.l]," "))).join(", ");
+  const n=a.map(x=>esc(x.f?x.l+", "+initials(x.f):x.l));
+  if(n.length<2)return n[0]||"";
+  if(n.length>20)return n.slice(0,19).join(", ")+", . . . "+n[n.length-1];
+  return n.slice(0,-1).join(", ")+", & "+n[n.length-1];
+}
+function mlaNames(a,org){
+  if(!a.length)return "";
+  if(org)return esc(a.map(x=>join([x.f,x.l]," ")).join(", "));
+  const first=esc(a[0].f?a[0].l+", "+a[0].f:a[0].l);
+  if(a.length===1)return first;
+  if(a.length===2)return first+", and "+esc(join([a[1].f,a[1].l]," "));
+  return first+", et al.";
+}
+const mlaDate=d=>join([d.day&&d.month?d.day:"",d.month?MS[d.month-1]:"",d.year]," ");
+function apaDate(d){if(!d.year)return "(n.d.).";return "("+d.year+(d.month?", "+M[d.month-1]+(d.day?" "+d.day:""):"")+")."}
+function accessed(s){if(!s)return "";const[y,m,d]=s.split("-").map(Number);return "Accessed "+d+" "+MS[m-1]+" "+y+"."}
+
+function mla(d){
+  const t=d.type,who=mlaNames(d.authors,d.org);
+  const bare=fullUrl(d.url).replace(/^https?:\/\/(?!doi\.org)/,"");
+  const pg=d.pages?(many(range(d.pages))?"pp. ":"p. ")+esc(range(d.pages)):"";
+  const vol=d.volume?"vol. "+esc(d.volume):"",iss=d.issue?"no. "+esc(d.issue):"";
+  let head=who?dot(who+(t==="video"&&!d.url?", director":"")):"",title,rest;
+  if(t==="interview"){return join([head,d.title?quoted(d.title):"","Personal interview.",dot(mlaDate({year:d.iyear,month:d.month,day:d.day}))]," ")}
+  if(t==="book"){title=dot(it(d.title));rest=join([esc(d.publisher),esc(d.year),pg])}
+  else if(t==="video"&&!d.url){title=dot(it(d.title));rest=join([esc(d.publisher),esc(d.year)])}
+  else{title=quoted(d.title);
+    const pub=d.publisher&&d.publisher.toLowerCase()!==d.container.toLowerCase()?esc(d.publisher):"";
+    if(t==="journal")rest=join([it(d.container),vol,iss,esc(d.year),pg,link(bare)]);
+    else if(t==="periodical")rest=join([it(d.container),vol,iss,esc(mlaDate(d)),pg,link(bare)]);
+    else if(t==="encyclopedia")rest=join([it(d.container),pub,esc(d.year),pg,link(bare)]);
+    else rest=join([it(d.container),pub,esc(mlaDate(d)),link(bare)]);
+  }
+  const acc=(t==="web"||t==="encyclopedia")&&d.url?accessed(d.accessed):"";
+  return join([head,title,dot(rest),acc]," ");
+}
+function apa(d){
+  const t=d.type;
+  if(t==="interview")return "";
+  let who=apaNames(d.authors,d.org);
+  if(who&&t==="video"&&!d.url)who+=" (Director"+(d.authors.length>1?"s":"")+").";
+  const u=link(fullUrl(d.url));
+  const date=apaDate(["journal","book","encyclopedia"].includes(t)||(t==="video"&&!d.url)?{year:d.year}:d);
+  const vol=d.volume?it(d.volume)+(d.issue?"("+esc(d.issue)+")":""):(d.issue?"("+esc(d.issue)+")":"");
+  const pg=d.pages?esc(range(d.pages)):"";
+  const pub=d.publisher&&d.publisher.toLowerCase()!==(d.authors.map(a=>join([a.f,a.l]," ")).join(" ")).toLowerCase()?esc(d.publisher):"";
+  let title,rest;
+  if(t==="book"){title=dot(it(d.title));rest=dot(esc(d.publisher))}
+  else if(t==="journal"||t==="periodical"){title=dot(esc(d.title));rest=dot(join([it(d.container),vol,pg]))}
+  else if(t==="encyclopedia"){title=dot(esc(d.title));rest=join(["In "+it(d.container)+(pg?" ("+(many(range(d.pages))?"pp. ":"p. ")+pg+")":"")+".",dot(pub)]," ")}
+  else if(t==="web"){title=dot(it(d.title));rest=dot(esc(d.container||d.publisher))}
+  else if(t==="video"){title=dot(it(d.title)+(d.title?" ["+(d.url?"Video":"Film")+"]":""));rest=dot(esc(d.url?d.container:d.publisher))}
+  else{title=dot(esc(d.title)+(d.title?" [TV or radio program episode]":""));rest=join([d.container?"In "+it(d.container)+".":"",dot(esc(d.publisher))]," ")}
+  const parts=who?[dot(who),date,title,rest]:[title,date,rest];
+  return join([...parts,u]," ");
+}
+function inText(d,style){
+  const a=d.authors,name=x=>d.org?join([x.f,x.l]," "):x.l;
+  if(style==="apa"&&d.type==="interview"){
+    const n=a.length?join([initials(a[0].f),a[0].l]," "):"Name";
+    return "APA does not put a personal interview in the list. Cite it in your text only: ("+n+", personal communication, "+(d.month?M[d.month-1]+" "+(d.day||"")+", ":"")+(d.iyear||"year")+")";
+  }
+  let n=!a.length?(d.title?"“"+d.title.split(/\s+/).slice(0,4).join(" ")+"”":""):a.length===1?name(a[0]):a.length===2?name(a[0])+(style==="apa"?" & ":" and ")+name(a[1]):name(a[0])+" et al.";
+  if(!n)return "";
+  const p=range(d.pages||"").split("–")[0];
+  return "In your text: ("+n+(style==="apa"?", "+(d.year||"n.d."):(p?" "+p:""))+")";
+}
+function read(){const d={type:$("type").value,authors:authors(),org:$("isOrg").checked};F.forEach(k=>d[k]=$(k).value.trim());return d}
+const format=(d,s)=>s==="apa"?apa(d):mla(d);
+const sortKey=d=>(d.authors.length?d.authors[0].l+" "+d.authors[0].f:d.title.replace(/^(a|an|the)\s+/i,""))+" "+d.title;
+
+const KEY="agi_citations";
+let items=[];
+try{const s=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(s))items=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}};
+const listed=()=>items.filter(d=>format(d,$("style").value)).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
+
+function render(){
+  const style=$("style").value,t=$("type").value,d=read();
+  document.querySelectorAll("[data-for]").forEach(e=>e.classList.toggle("hide",e.dataset.for!=="all"&&!e.dataset.for.split(" ").includes(t)));
+  $("containerLabel").textContent={journal:"Journal name",periodical:"Magazine or newspaper name",web:"Website name",encyclopedia:"Encyclopedia name",video:"Site (for example YouTube)",tv:"Series name"}[t]||"";
+  $("publisherLabel").textContent={book:"Publisher",web:"Publisher or site sponsor",encyclopedia:"Publisher",video:"Studio or producer",tv:"Network"}[t]||"Publisher";
+  $("authorHead").textContent={video:"Director or creator",tv:"Writer or host",interview:"Person you interviewed"}[t]||"Author(s)";
+  $("titleLabel").textContent=t==="interview"?"Title (optional)":"Title";
+  const has=d.title||d.authors.length;
+  const out=has?format(d,style):"";
+  $("preview").innerHTML=out?'<p class="ref">'+out+"</p>":(has&&style==="apa"&&t==="interview"?"":"Start typing above.");
+  $("preview").className=out?"":"muted";
+  $("intext").textContent=has?inText(d,style):"";
+  $("listTitle").textContent=style==="apa"?"References":"Works Cited";
+  const L=listed();
+  $("list").innerHTML=L.length?L.map(x=>`<div class="entry"><p class="ref">${format(x,style)}</p><div class="noprint">${x.notes?'<span class="muted">Note: '+esc(x.notes)+"</span><br>":""}<button type="button" class="alt" data-del="${items.indexOf(x)}">Remove</button></div></div>`).join(""):'<p class="muted noprint">No sources yet.</p>';
+}
+$("f").addEventListener("input",render);
+$("style").addEventListener("change",render);
+$("type").addEventListener("change",render);
+$("addAuthor").onclick=()=>{addAuthor();render()};
+$("f").onsubmit=e=>{
+  e.preventDefault();const d=read();
+  if(!d.title&&d.type!=="interview"){alert("Please type the title.");return}
+  if(d.type==="interview"&&!d.authors.length){alert("Please type the name of the person you interviewed.");return}
+  if(!format(d,$("style").value)){alert("APA does not list personal interviews. Use the in-text citation shown in the preview.");return}
+  items.push(d);save();
+  const s=$("style").value,t=$("type").value;$("f").reset();$("style").value=s;$("type").value=t;$("authors").innerHTML="";addAuthor();render();
+  $("paper").scrollIntoView({behavior:"smooth"});
+};
+$("list").onclick=e=>{const i=e.target.dataset.del;if(i===undefined)return;items.splice(+i,1);save();render()};
+$("clear").onclick=()=>{if(confirm("Remove all sources from your list?")){items=[];save();render()}};
+$("print").onclick=()=>window.print();
+$("copy").onclick=async()=>{
+  const L=listed();if(!L.length){alert("Add a source first.");return}
+  const s=$("style").value,title=$("listTitle").textContent;
+  const html='<p style="text-align:center">'+title+"</p>"+L.map(x=>'<p style="margin:0 0 0 .5in;text-indent:-.5in;line-height:2">'+format(x,s)+"</p>").join("");
+  const div=document.createElement("div");div.innerHTML=L.map(x=>"<p>"+format(x,s)+"</p>").join("");
+  const text=title+"\n\n"+[...div.children].map(p=>p.textContent).join("\n\n");
+  try{await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);$("copy").textContent="Copied ✓"}
+  catch(e){try{await navigator.clipboard.writeText(text);$("copy").textContent="Copied (without italics) ✓"}catch(x){alert("Copy did not work. Use Print or save as PDF.")}}
+  setTimeout(()=>$("copy").textContent="Copy my list",2500);
+};
+addAuthor();render();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Natural Medicine</title><meta name="claude:search" content="An online course page, Introduction to Natural Medicine, with 12 modules on herbs, food, lifestyle and safety, quizzes, exams and a printable certificate and transcript. Learners read each module, take quizzes and print a certificate. Navy and gold school styling.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#1b2333;font:16px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:16px}
+section,.card{background:#fff;border:1px solid #ddd6c6;border-radius:12px;padding:18px;margin-bottom:16px}
+h1{margin:4px 0;font:700 1.7rem Georgia,serif;color:#0A3161}h2{margin:0 0 8px;font:700 1.25rem Georgia,serif;color:#0A3161}h3{color:#0A3161;margin:18px 0 6px}
+.sch{color:#9A7612;font-weight:600}.tag{color:#555;font-size:.95rem}
+button{font:inherit;font-weight:600;padding:10px 14px;border-radius:8px;border:1px solid #0A3161;background:#0A3161;color:#fff;margin:8px 6px 0 0;cursor:pointer}
+button.alt{background:#fff;color:#0A3161}button:disabled{opacity:.45;cursor:not-allowed}
+.mods{list-style:none;padding:0;margin:0}.mods li{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #eee;padding:10px 0}
+.done{color:#1d7a3e;font-weight:600}.lock{color:#888}
+.note{background:#fbf6e6;border-left:4px solid #C9A227;padding:10px 14px;border-radius:6px;margin:12px 0}
+.warn{background:#fdeeee;border-left:4px solid #B22234;padding:10px 14px;border-radius:6px;margin:12px 0}
+.q{border-top:1px solid #eee;padding:12px 0}.q label{display:block;padding:6px 8px;border-radius:6px;cursor:pointer}.q label:hover{background:#f6f5f1}
+.right{background:#e6f4ea!important}.wrong{background:#fbe3e3!important}
+input[type=text]{width:100%;font:inherit;padding:9px;border:1px solid #b9b3a5;border-radius:8px}
+.bar{height:10px;background:#eee;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227}
+#cert{display:none}
+.certbox{border:6px double #0A3161;padding:34px;text-align:center;background:#fff;margin-bottom:16px}
+.certbox .big{font:700 2rem Georgia,serif;color:#0A3161;margin:10px 0}.certbox .nm{font:italic 700 2rem Georgia,serif;margin:12px 0;border-bottom:1px solid #999;display:inline-block;padding:0 24px}
+.sig{display:flex;justify-content:space-around;margin-top:30px;gap:20px;flex-wrap:wrap}.sig div{min-width:220px}.sig .s{font:italic 1.6rem "Brush Script MT","Segoe Script",cursive;border-bottom:1px solid #333;min-height:2.2rem}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{border:1px solid #999;padding:7px;text-align:left}
+.seal{width:84px;height:84px}
+@media print{@page{size:A4 landscape;margin:1cm}body{background:#fff}main{max-width:none;padding:0}.noprint,#app{display:none!important}#cert{display:block!important}.certbox{break-after:page}}
+</style></head><body><main>
+<div id="app"></div>
+<div id="cert"></div>
+</main>
+<script>
+const MODULES=[
+{t:"What Natural Medicine Is, and What It Is Not",sem:1,r:[
+"Natural medicine is a broad name for ways of caring for health that use plants, food, movement, rest, water, touch and daily habits. Many of these ways are very old. People everywhere, including in Morocco, have used herbs, spices, honey, oils and baths to feel better for thousands of years.",
+"It helps to know a few words. Traditional medicine means the knowledge and practices of a culture, passed down over generations. Complementary medicine means a natural practice used together with modern medical care. Alternative medicine means a practice used instead of modern care. Integrative medicine is an approach where doctors and other health workers combine proven modern treatment with safe natural practices, always putting the patient first.",
+"The World Health Organization (WHO) recognises that traditional medicine is part of health care for many people in the world. It also asks countries to make sure these practices are safe, of good quality and backed by evidence. That is the spirit of this course: we respect tradition, and we also ask honest questions about what works and what is safe.",
+"Natural does not always mean safe. Some of the strongest poisons in the world come from plants. A plant can also interfere with a medicine someone already takes. Natural products can be contaminated, mislabelled or sold with false promises. A good natural health practice therefore always includes knowledge, caution and respect for modern medicine.",
+"This course is for education and personal development. Finishing it does not give anyone a licence to diagnose or treat illness. Serious or lasting symptoms always need a qualified doctor. Natural practices can support health, but they must never delay real medical care, especially for infections, chest pain, breathing trouble, high fever, pregnancy problems or any illness in a baby."],
+k:["Traditional, complementary, alternative and integrative medicine mean different things.","Natural does not automatically mean safe.","This course teaches understanding, not how to treat patients."],
+a:"Write down three natural remedies used in your family. For each, note who taught it, what it is used for, and one question you would like to check during this course.",
+q:[["Which term describes using a natural practice together with modern medical care?","Complementary medicine","Alternative medicine","Emergency medicine","Surgery"],
+["What does 'natural' tell you about safety?","Nothing on its own: some plants are poisonous","That it is always safe","That it has no side effects","That it works for everyone"],
+["What does finishing this course allow you to do?","Understand natural medicine better","Diagnose diseases","Prescribe treatments to patients","Replace a doctor"],
+["Integrative medicine is best described as:","Combining proven modern care with safe natural practices","Using herbs instead of all medicines","Avoiding all plant remedies","Treating only with surgery"],
+["Which situation always needs a doctor, not home remedies?","A baby with a high fever","A mild sore throat after shouting","Dry hands in winter","Feeling tired after a late night"]]},
+
+{t:"Plants and Medicine: A Shared History",sem:1,r:[
+"Every culture has a history of healing plants. Ancient Egyptian papyri list many remedies. Greek and Roman doctors wrote herbal books. Chinese and Indian traditions built large systems of herbal medicine that are still used today.",
+"Scholars of the Islamic world played a major part. Ibn Sina (Avicenna), born around 980, wrote The Canon of Medicine, which was studied in Europe and the Middle East for centuries. Ibn al-Baytar, born in Málaga in al-Andalus in the 12th century, travelled across North Africa and the Middle East and wrote a famous encyclopedia of more than a thousand simple remedies. Morocco's cities, such as Fez and Marrakesh, kept this knowledge alive in schools, hospitals called maristans, and the markets of herbalists.",
+"In Morocco today, herbalists (often called ʿashshab or ʿattar) sell dried herbs, spices, resins, clays and oils. Families still use mint, thyme, verbena, chamomile, black seed, honey and argan oil. This knowledge is part of the country's heritage. Moroccan argan traditions were added to UNESCO's list of the Intangible Cultural Heritage of Humanity in 2014.",
+"Many modern medicines started as plants. Willow bark led to aspirin. The opium poppy gave morphine, still used for severe pain. Foxglove gave digoxin for the heart. The cinchona tree gave quinine against malaria. Sweet wormwood gave artemisinin, another malaria medicine, and the Chinese scientist Tu Youyou won the Nobel Prize in 2015 for this discovery. The Pacific yew gave paclitaxel, used in cancer treatment.",
+"These examples show two things. First, plants can contain powerful chemicals that really act on the body. Second, the medicine became safe and reliable only after scientists found the active substance, measured the right dose and tested it carefully. Tradition gave the clue; research made it dependable."],
+k:["Islamic scholars such as Ibn Sina and Ibn al-Baytar shaped herbal medicine.","Morocco has a living tradition of herbalists and home remedies.","Many modern medicines came from plants after careful research."],
+a:"Choose one modern medicine that came from a plant. Write a short paragraph on the plant, the medicine and what it treats today.",
+q:[["Which famous medical book did Ibn Sina write?","The Canon of Medicine","The Book of Roads","The Muqaddimah","The Travels"],
+["Aspirin was developed from a substance first found in:","Willow bark","Argan nuts","Mint leaves","Rose petals"],
+["Which medicine against malaria came from sweet wormwood?","Artemisinin","Insulin","Penicillin","Paracetamol"],
+["In 2014 UNESCO added which Moroccan tradition to its heritage list?","Practices and know-how around argan","Mint tea brewing in Fez","Henna art only","Saffron farming in Taliouine"],
+["What turned plant clues into reliable modern medicines?","Finding the active substance, the right dose and careful testing","Selling them in markets","Mixing many plants together","Using them for longer"]]},
+
+{t:"Reading the Evidence",sem:1,r:[
+"When someone says a remedy works, a careful person asks: how do we know? Stories from friends are worth listening to, but they cannot prove that a remedy works. People often get better on their own, and many illnesses come and go.",
+"The placebo effect is real. When people expect to feel better, they often do, at least for a while, even with a sugar pill. This is why good studies compare a remedy with a placebo, and why neither the patients nor the researchers know who received which. This is called a double-blind trial.",
+"Scientists rank evidence. Single stories and testimonials are the weakest. Case reports describe one patient. Observational studies follow groups of people and look for links, but cannot always show cause. Randomised controlled trials (RCTs) give one group the remedy and another a placebo or standard treatment, chosen by chance. Systematic reviews combine many trials and are the strongest form of evidence. The Cochrane Library is a well known source of such reviews.",
+"Watch for red flags in health claims: a product that cures many unrelated diseases; words like 'miracle', 'secret' or 'doctors hate this'; pressure to buy quickly; claims that you should stop your prescribed medicine; or proof made only of testimonials. Real remedies usually have modest, specific effects.",
+"Good sources include government health agencies, the WHO, university hospitals, and reference sites such as the US National Center for Complementary and Integrative Health (NCCIH) or MedlinePlus. Social media posts, sales pages and videos by people selling products are not reliable sources on their own."],
+k:["Testimonials cannot prove that a remedy works.","Randomised controlled trials and systematic reviews are the strongest evidence.","Miracle claims and pressure to stop medicine are red flags."],
+a:"Find one advertisement for a natural product. List every claim it makes and mark each claim as supported, unclear or a red flag.",
+q:[["What is the placebo effect?","Feeling better because you expect to, even without an active substance","A side effect of herbs","A type of herbal tea","An allergy test"],
+["Which type of evidence is the strongest?","A systematic review of many good trials","A friend's story","An advertisement","A single case report"],
+["In a double-blind trial, who knows who received the real remedy?","Neither the patients nor the researchers during the study","Only the patients","Everyone","Only the seller"],
+["Which is a red flag in a health claim?","It says one product cures many unrelated diseases","It lists possible side effects","It cites a published review","It suggests asking a doctor"],
+["Which is a reliable source of health information?","A government health agency","A video by someone selling the product","An anonymous social media post","A product's sales page"]]},
+
+{t:"Safety First",sem:1,r:[
+"The dose makes the poison. A small amount of a plant may be harmless while a large amount is dangerous. Concentrated forms such as extracts, capsules and essential oils are much stronger than a cup of tea.",
+"Herbs can interact with medicines. St John's wort makes many medicines work less well, including birth control pills, some heart and HIV medicines and antidepressants. Garlic, ginkgo and ginger in large amounts can add to the effect of blood thinners. Liquorice root can raise blood pressure and lower potassium. Grapefruit juice changes how the body handles many medicines. Herbs that lower blood sugar, such as fenugreek or black seed, can add to diabetes medicines. Anyone who takes a medicine should ask a doctor or pharmacist before using a herb regularly.",
+"Some groups need extra care: pregnant and breastfeeding women, babies and young children, older adults, people with liver or kidney disease, and anyone before surgery. Honey must never be given to a baby under one year old because of the risk of infant botulism.",
+"Some plants sold or found in Morocco are dangerous. Harmal (Peganum harmala) is linked to serious poisonings and is especially dangerous in pregnancy. Addad (Atractylis gummifera), a thistle root, is highly toxic and has caused deaths from liver and kidney failure, including in children. Oleander and the castor bean are also poisonous. Never take an unknown plant, and never give plants to someone to end a pregnancy.",
+"Quality matters too. Herbal products can be mixed with the wrong plant, contaminated with heavy metals or pesticides, or secretly contain real drugs. Buy from trusted sellers, keep products labelled and away from children. In a poisoning in Morocco, call the Poison Control and Pharmacovigilance Centre (CAPM) on 0801 000 180, or the emergency number 141. In the United States, call Poison Control on 1-800-222-1222 or 911."],
+k:["Dose, form and the person all change how safe a herb is.","Herbs can interact with medicines: always tell a doctor or pharmacist.","Harmal and addad are dangerous plants; honey is not for babies under one."],
+a:"Make a safety card for your home: the local poison centre number, the emergency number, and three rules for storing herbs and medicines safely.",
+q:[["St John's wort is known to:","Make some medicines, such as birth control pills, work less well","Have no interactions","Cure infections","Be safe for everyone"],
+["Why must honey never be given to a baby under one year?","Risk of infant botulism","It is too sweet","It causes cavities in adults","It is too expensive"],
+["Which Moroccan plant root is highly toxic and has caused deaths from liver and kidney failure?","Addad (Atractylis gummifera)","Mint","Verbena","Chamomile"],
+["Liquorice root in large amounts can:","Raise blood pressure and lower potassium","Lower blood pressure safely","Cure diabetes","Replace water"],
+["Who should you ask before using a herb with a regular medicine?","A doctor or pharmacist","A social media influencer","The herb seller only","No one"]]},
+
+{t:"Lifestyle Medicine: Sleep, Movement and Stress",sem:1,r:[
+"The natural approaches with the strongest evidence are often the simplest: sleeping well, moving every day, eating mostly whole foods, not smoking, avoiding alcohol and keeping good relationships. These habits lower the risk of heart disease, diabetes, some cancers, depression and early death.",
+"Sleep: teenagers need about 8 to 10 hours a night and adults about 7 to 9. Helpful habits include a regular bedtime, a dark and cool room, no screens for the last hour, and less caffeine after midday. Mint, verbena (louiza) or chamomile tea can be part of a calm evening routine.",
+"Movement: the WHO recommends at least 60 minutes of moderate to vigorous activity a day for young people aged 5 to 17, and 150 to 300 minutes of moderate activity a week for adults, plus muscle-strengthening activities. Walking, football, dancing, swimming and helping at home all count.",
+"Stress: short stress is normal, but long stress affects sleep, mood and the immune system. Proven ways to manage it include slow breathing, time outdoors, physical activity, talking with trusted people, prayer or meditation according to one's beliefs, and limiting news and social media. If low mood or worry lasts for weeks, or someone thinks about harming themselves, they need to speak to a professional straight away.",
+"Sunlight helps the body make vitamin D and sets the body clock, but too much sun damages the skin. In a sunny country like Morocco, seek shade at midday, wear a hat and use sunscreen."],
+k:["Sleep, movement, food and relationships have the strongest evidence.","Young people need about an hour of activity every day.","Lasting low mood needs professional help, not only home remedies."],
+a:"Keep a one-week log of your sleep, activity and stress. At the end, choose one small habit to improve and explain why.",
+q:[["How much daily activity does the WHO recommend for young people aged 5 to 17?","At least 60 minutes","5 minutes","Only weekends","None"],
+["How many hours of sleep do most teenagers need?","About 8 to 10","About 4","About 14","About 2"],
+["Which is a proven way to manage stress?","Slow breathing and physical activity","Scrolling social media all night","Skipping sleep","Energy drinks"],
+["What should someone do if low mood lasts for weeks?","Speak to a health professional","Only drink herbal tea","Ignore it","Stop eating"],
+["Which habit helps sleep?","No screens in the last hour before bed","Coffee late at night","A bright room","Changing bedtime every night"]]},
+
+{t:"Food as Medicine",sem:1,r:[
+"Food is the most common natural medicine. A varied diet with vegetables, fruit, legumes, whole grains, nuts, olive oil and fish supports health at every age. The Mediterranean diet, which shares much with traditional Moroccan cooking, is one of the best studied eating patterns and is linked to lower heart disease.",
+"Traditional Moroccan meals offer many good choices: lentils and chickpeas, vegetable tagines, harira soup, olives and olive oil, sardines, fresh herbs and seasonal fruit. Spices such as cumin, turmeric, ginger, cinnamon and paprika add flavour without salt. The parts to limit are a lot of sugar in tea and pastries, white bread at every meal, fried food and too much salt.",
+"Water is the best drink. Sugary drinks and energy drinks add calories and can harm teeth and sleep. Mint tea is a lovely tradition; it is healthier with less sugar.",
+"Supplements: most healthy people who eat well do not need them, but some do, such as folic acid before and in early pregnancy, vitamin D for people with little sun, or iron when a doctor finds anaemia. High doses of vitamins can be harmful, for example too much vitamin A in pregnancy or too much vitamin D. Supplements should not be taken in very large amounts without medical advice.",
+"Food allergies and intolerances are real and can be serious. Anyone with a known allergy, for example to nuts, sesame or celery, must check every natural product, including herbal mixes and oils."],
+k:["The Mediterranean-style diet has strong evidence for heart health.","Traditional Moroccan foods offer many healthy choices; sugar and salt are the main things to limit.","High-dose supplements can be harmful without medical advice."],
+a:"Plan one day of healthy Moroccan meals for your family, and mark where you reduced sugar or salt.",
+q:[["Which eating pattern is linked to lower heart disease and shares much with Moroccan cooking?","The Mediterranean diet","A diet of only meat","A sugar-only diet","Fast food every day"],
+["What is the best everyday drink?","Water","Energy drinks","Sugary soda","Very sweet tea at every meal"],
+["Which supplement is recommended before and in early pregnancy?","Folic acid","High-dose vitamin A","Caffeine pills","None ever"],
+["Which is true about high-dose vitamins?","They can be harmful without medical advice","They are always safe","More is always better","They replace food"],
+["Which part of traditional eating is best to limit?","Lots of added sugar and salt","Lentils","Vegetables","Olive oil"]]},
+
+{t:"Making Herbal Preparations Safely",sem:2,r:[
+"Most home herbal use is gentle: teas, steam, compresses and cooking. Learning to prepare them correctly keeps them clean and avoids overly strong doses.",
+"An infusion is made with soft parts such as leaves and flowers. Pour hot, just-boiled water over about one teaspoon of dried herb or a small handful of fresh herb per cup, cover and steep for 5 to 10 minutes, then strain. Mint, verbena, chamomile and thyme are usually made this way.",
+"A decoction is made with hard parts such as roots, bark and seeds. Simmer them gently in water for 10 to 20 minutes, then strain. Ginger slices and cinnamon sticks are often prepared this way. A cold maceration means soaking herbs in cool water for several hours.",
+"Tinctures are herbs soaked in alcohol. They are concentrated and contain alcohol, so they are not suitable for children, for pregnant women, or for people who avoid alcohol for health or religious reasons. Herbal oils are made by soaking herbs in a carrier oil such as olive oil; they are for the skin and can spoil, so they need to be made with dry herbs and kept clean.",
+"Good practice: wash hands and tools; use clean, dry jars; label every jar with the herb, date and use; store away from heat, light and children; throw away anything mouldy or with a strange smell. Use one herb at a time when starting, so you know how your body reacts, and stop if a rash, stomach upset or any unusual symptom appears."],
+k:["Infusions are for leaves and flowers; decoctions are for roots, bark and seeds.","Tinctures contain alcohol and are not for children or pregnant women.","Clean tools, labels and safe storage prevent many problems."],
+a:"Prepare one infusion and one decoction at home with common kitchen herbs (for example mint and ginger). Write the steps, times and what you observed.",
+q:[["Which preparation suits leaves and flowers?","Infusion","Decoction","Tincture","Distillation"],
+["Which preparation suits roots and bark?","Decoction (gentle simmering)","Cold rinse","Freezing","Infusion for 10 seconds"],
+["Why are tinctures not suitable for children?","They are concentrated and contain alcohol","They taste sweet","They are too weak","They are always expired"],
+["What should be written on every jar?","The herb, the date and its use","Nothing","Only the price","The seller's phone number"],
+["What should you do if a rash appears after using a herb?","Stop using it and seek advice if needed","Use more","Mix in another herb","Ignore it"]]},
+
+{t:"Herbs of Morocco I: Mint, Thyme and Friends",sem:2,r:[
+"Spearmint (naʿnaʿ) is at the heart of Moroccan tea. Mint is widely used to soothe the stomach after meals. Peppermint oil capsules have good evidence for easing irritable bowel syndrome in adults, but peppermint can worsen heartburn, and peppermint oil must never be put near the face of a baby or young child because it can affect breathing.",
+"Thyme (zaʿtar) contains thymol, a natural antiseptic. It is a traditional tea for coughs and colds, and some studies of thyme combination syrups suggest a modest help for coughs. Thyme tea is safe in food amounts; concentrated thyme oil is strong and should not be swallowed.",
+"Lemon verbena (louiza) is a calming tea, often drunk in the evening. Chamomile (babounj) is gentle and commonly used for relaxation and mild stomach upset; people allergic to plants in the daisy family, such as ragweed, can react to it.",
+"Rosemary (azir) is used in cooking, in hair rinses and as a traditional tonic. Sage (salmia) is a common tea for sore throats and digestion; it contains thujone, so large or long-term amounts and sage oil should be avoided, especially in pregnancy and epilepsy.",
+"Wormwood (chiba) is sometimes added to winter tea in Morocco. It is very bitter and also contains thujone, so it should only be used in small amounts and not by pregnant women, children or people with epilepsy. Across all these herbs, the rule is the same: food and tea amounts are generally safe for healthy adults; concentrated oils and long-term high doses are not."],
+k:["Mint and peppermint help digestion, but peppermint oil is dangerous near babies' faces.","Thyme contains thymol and is a traditional cough tea.","Sage and wormwood contain thujone: small amounts only, never in pregnancy."],
+a:"Make a picture card for five Moroccan herbs with their Arabic or Darija name, their traditional use, and one safety note each.",
+q:[["Peppermint oil capsules have good evidence for helping:","Irritable bowel syndrome in adults","Broken bones","Bacterial pneumonia","Diabetes"],
+["Why must peppermint oil never be put near a baby's face?","It can affect breathing","It smells too strong","It stains clothes","It is too sweet"],
+["Which natural antiseptic is found in thyme?","Thymol","Caffeine","Insulin","Salt"],
+["Which herbs contain thujone and need small amounts only?","Sage and wormwood","Lettuce and spinach","Rice and wheat","Apples and pears"],
+["People allergic to ragweed may react to:","Chamomile","Water","Rice","Salt"]]},
+
+{t:"Herbs and Spices of Morocco II",sem:2,r:[
+"Black seed (Nigella sativa, habba sawda or sanouj) has a strong place in tradition. Small studies suggest it may slightly lower blood sugar, cholesterol and blood pressure, but larger, better trials are still needed. Because of these effects, people on diabetes or blood pressure medicines should ask their doctor before taking it regularly.",
+"Saffron (zaʿfran), grown around Taliouine, is one of the world's most expensive spices. Some trials suggest it may help mild symptoms of low mood, but high doses are toxic and dangerous in pregnancy, and cheap saffron is often fake or mixed with other materials. Cooking amounts are safe.",
+"Ginger (skinjbir) has good evidence for helping nausea, including travel sickness. Pregnant women should ask their doctor before using it as a remedy. In large amounts it can add to the effect of blood thinners.",
+"Cumin (kamoun) and fenugreek (helba) are traditional for digestion. Fenugreek may lower blood sugar and is not advised in large amounts in pregnancy. Cinnamon (karfa) is a warm spice; the common cassia type contains coumarin, which can harm the liver if eaten in large amounts every day.",
+"Garlic (touma) may slightly lower blood pressure and cholesterol, but supplements can increase bleeding with blood thinners and before surgery. Honey can soothe a cough in children over one year old, and some studies show it works about as well as some cough syrups; again, never give honey to a baby under one."],
+k:["Black seed may affect blood sugar and blood pressure: check with a doctor if on medicine.","Ginger has good evidence for nausea.","Saffron is safe in cooking but toxic in high doses and often faked."],
+a:"Interview a family member or herbalist about one spice. Compare what they say with what you learned here, and note any differences.",
+q:[["Ginger has good evidence for helping:","Nausea","Broken bones","Hair loss","Eyesight"],
+["Why should someone on diabetes medicine ask a doctor before taking black seed regularly?","It may lower blood sugar further","It has no effects","It contains sugar","It is illegal"],
+["Which is true about saffron?","Safe in cooking, toxic in high doses, and often faked","Safe in any amount","Always cheap","Cures all diseases"],
+["Cassia cinnamon in large daily amounts can harm the liver because of:","Coumarin","Vitamin C","Fibre","Water"],
+["Honey can soothe a cough in:","Children over one year old","Newborn babies","Babies under one year","No one"]]},
+
+{t:"Natural Skin and Body Care",sem:2,r:[
+"Argan oil comes from the argan tree, which grows mainly in south-west Morocco around Agadir, Essaouira and Taroudant. The argan region is a UNESCO biosphere reserve. Women's cooperatives produce much of the oil. Cosmetic argan oil is made from raw kernels and is used to moisturise skin and hair; culinary argan oil is made from roasted kernels and used in food, as in amlou.",
+"Ghassoul (rhassoul) is a natural clay from the Middle Atlas mountains, mixed with water or rose water to wash skin and hair. Savon beldi, the traditional black soap made from olives, is used in the hammam with a kessa glove to remove dead skin. Rose water from the Kelaat M'Gouna valley is used as a gentle toner.",
+"The hammam combines heat, steam, washing and rest. It can relax muscles and clean the skin well. People with heart disease, uncontrolled blood pressure, pregnancy or a tendency to faint should take care with long hot sessions and drink water.",
+"Even natural products can cause allergies or irritation. Before using a new product, do a patch test: put a small amount on the inside of the arm and wait 24 to 48 hours. Stop if redness, itching or swelling appear. Products with lemon juice, some citrus oils or henna mixed with chemicals can burn or stain skin. Black henna often contains PPD, a chemical that can cause severe reactions.",
+"Natural oils do not replace sunscreen, and they do not cure skin diseases such as severe acne, eczema, infections or skin cancer. Changing moles, wounds that do not heal and spreading rashes should be checked by a doctor."],
+k:["Argan oil and ghassoul are Moroccan natural beauty traditions.","Always patch test new products for 24 to 48 hours.","'Black henna' can contain PPD and cause severe reactions."],
+a:"Design a simple weekly natural skin care routine for a teenager, using two Moroccan products, and include a patch test step.",
+q:[["Where does the argan tree mainly grow?","South-west Morocco around Agadir","Northern Europe","The Arctic","South America"],
+["What is ghassoul?","A natural clay used to wash skin and hair","A type of tea","A spice for tagine","A medicine for fever"],
+["How long should you wait after a patch test?","24 to 48 hours","5 seconds","One month","No wait is needed"],
+["Why is 'black henna' dangerous?","It can contain PPD, which causes severe skin reactions","It is too natural","It washes off quickly","It smells of roses"],
+["Which skin problem needs a doctor?","A mole that is changing","Dry hands in winter","Slightly oily hair","A small scratch that heals"]]},
+
+{t:"Aromatherapy and Essential Oils",sem:2,r:[
+"Essential oils are very concentrated substances taken from plants, usually by steam distillation. It can take many kilograms of plant material to make a small bottle. Because they are so strong, a few drops can be powerful.",
+"Aromatherapy uses smell and diluted oils on the skin. Some studies suggest that lavender scent may help people relax and that peppermint or ginger scent may ease nausea for some people, but evidence is limited and essential oils do not treat disease.",
+"Safety rules: never swallow essential oils unless a qualified professional prescribes a product made for that purpose; small amounts of oils such as eucalyptus, wintergreen or camphor can be deadly if swallowed, especially by children. Always dilute oils in a carrier oil before putting them on skin; a common adult strength is about 1 to 2 percent, which is roughly 1 to 2 drops in a teaspoon of carrier oil, and weaker for children.",
+"Keep oils away from the eyes, from babies and from pets; some oils are toxic to cats and dogs. Citrus oils such as bergamot can make skin burn in the sun. People with asthma may react to strong scents, so diffusers should be used briefly, in a ventilated room, and not around babies.",
+"Store oils in dark glass bottles, tightly closed, out of reach of children. If an oil is swallowed, call the poison centre or emergency services straight away and do not try to make the person vomit."],
+k:["Essential oils are highly concentrated and must not be swallowed.","Always dilute before skin use: about 1 to 2 percent for adults.","Keep oils away from children, eyes and pets; swallowing needs emergency help."],
+a:"Create a poster titled 'Essential oil safety at home' with five rules a family could follow.",
+q:[["How are most essential oils made?","Steam distillation of plant material","Mixing sugar and water","Freezing leaves","Grinding stones"],
+["What is a common skin dilution for adults?","About 1 to 2 percent in a carrier oil","100 percent, undiluted","50 percent","No oil should ever touch skin"],
+["What should you do if a child swallows an essential oil?","Call the poison centre or emergency services straight away","Give more oil","Wait and see","Make them vomit"],
+["Citrus oils such as bergamot can:","Make skin burn in the sun","Replace sunscreen","Cure sunburn","Protect from all burns"],
+["Which statement about essential oils is true?","They do not treat disease","They cure infections","They are safe to swallow","They work instantly for everything"]]},
+
+{t:"Ethics, Careers and Wise Use",sem:2,r:[
+"Using natural medicine wisely means knowing its limits. See a doctor for chest pain, difficulty breathing, signs of stroke such as a drooping face or weak arm, high or lasting fever, severe pain, blood in vomit or stool, sudden weight loss, any illness in a baby, and problems in pregnancy. In an emergency, call for help first.",
+"Always tell your doctor and pharmacist about every herb, supplement and remedy you use. A good health professional will listen with respect and help you use them safely. Never stop a prescribed medicine, such as insulin, asthma inhalers, epilepsy or heart medicines, because of a natural remedy.",
+"Some traditional practices carry their own risks. Cupping (hijama) should only be done by trained people with sterile, single-use equipment, because shared blades can spread infections such as hepatitis B and C and HIV. It is not suitable for people with bleeding problems or anaemia, or during pregnancy. Cautery with hot metal (kay) can cause serious burns and infections and should be avoided.",
+"Be careful with products and people that promise cures for cancer, diabetes or infertility, ask for large payments, or tell you to avoid doctors. Honest practitioners explain risks, keep records, respect privacy and refer people to doctors when needed.",
+"Careers connected to natural health include pharmacy and pharmacognosy (the science of medicines from natural sources), nutrition and dietetics, nursing, research in botany and chemistry, quality control for herbal and cosmetic products, organic farming, argan and aromatic plant cooperatives, and wellness coaching. Each requires its own training and, for medical roles, a recognised licence. This course is a first step for curiosity and personal wellbeing."],
+k:["Know the warning signs that need a doctor or emergency care.","Tell your doctor about every remedy, and never stop prescribed medicine on your own.","Hijama must use sterile single-use tools; kay should be avoided."],
+a:"Write a one-page plan for how you would safely use one natural remedy you learned about, including when you would stop and see a doctor.",
+q:[["Which sign needs emergency help?","A drooping face or weak arm","Mild hunger","A dry lip","Feeling sleepy at night"],
+["What should you tell your doctor and pharmacist about?","Every herb, supplement and remedy you use","Nothing","Only prescription medicines","Only vitamins"],
+["Why must hijama use sterile, single-use tools?","Shared blades can spread infections such as hepatitis and HIV","It makes the session faster","It is cheaper","It looks better"],
+["What is pharmacognosy?","The science of medicines from natural sources","A type of massage","A herbal tea","A cooking style"],
+["Which is a warning sign of a dishonest practitioner?","They promise to cure cancer and tell you to avoid doctors","They explain risks","They refer you to a doctor","They keep records"]]}
+];
+
+const EXAM={1:[
+["Complementary medicine means a natural practice used:","Together with modern medical care","Instead of all medicine","Only in hospitals","Only for animals"],
+["Which scholar from al-Andalus wrote an encyclopedia of simple remedies?","Ibn al-Baytar","Ibn Battuta","Ibn Khaldun","Al-Idrisi"],
+["Digoxin, a heart medicine, came from:","Foxglove","Mint","Argan","Rice"],
+["Quinine, used against malaria, came from:","The cinchona tree","The olive tree","The palm tree","The fig tree"],
+["Why can a testimonial not prove that a remedy works?","People often get better on their own and expectation affects how they feel","Testimonials are illegal","Testimonials are always false","Testimonials are too long"],
+["In a randomised controlled trial, groups are chosen by:","Chance","The seller","The patients themselves","Their age only"],
+["Which phrase is a red flag in a health advertisement?","'Miracle cure doctors don't want you to know'","'Ask your pharmacist'","'Possible side effects include'","'Results from a published trial'"],
+["What does 'the dose makes the poison' mean?","Amount decides whether a substance is harmful","All plants are poison","Dose never matters","Only medicines have doses"],
+["Garlic, ginkgo and ginger in large amounts can add to the effect of:","Blood thinners","Vitamin C","Sunscreen","Toothpaste"],
+["Harmal (Peganum harmala) is especially dangerous for:","Pregnant women","Plants","Cars","No one"],
+["The Moroccan poison centre (CAPM) number given in this course is:","0801 000 180","123","999 999","000"],
+["Which habit has some of the strongest evidence for health?","Regular physical activity","Taking many supplements","Detox teas","Skipping meals"],
+["How many minutes of moderate activity a week does the WHO recommend for adults?","150 to 300","10","1,000","None"],
+["Which drink is a healthier way to enjoy mint tea?","With less sugar","With five spoons of sugar","With energy drink added","Never with mint"],
+["Too much vitamin A is especially risky in:","Pregnancy","Sports","Winter","School"],
+["Which source is most reliable for health information?","The WHO or a government health agency","An anonymous video","A sales page","A chain message"],
+["Which group needs extra care with herbs?","Babies, pregnant women and people with liver or kidney disease","Healthy adults only","No one","Athletes only"],
+["Addad (Atractylis gummifera) is:","A highly toxic root that has caused deaths","A safe tea","A type of honey","A spice for bread"],
+["What is the main purpose of this course?","Education and personal development","Licensing herbalists","Prescribing medicines","Replacing doctors"],
+["Which is a proven stress management method?","Time outdoors and talking with trusted people","Staying awake all night","Drinking alcohol","Avoiding everyone"]],
+2:[
+["An infusion is best for:","Leaves and flowers","Roots and bark","Metal","Stones"],
+["A decoction means:","Gently simmering hard plant parts in water","Freezing herbs","Soaking herbs in alcohol for years","Drying flowers in the sun"],
+["Which preparation contains alcohol?","A tincture","An infusion","A decoction","A cold maceration"],
+["Spearmint in Moroccan Darija is called:","Naʿnaʿ","Zaʿfran","Karfa","Touma"],
+["Lemon verbena (louiza) is usually drunk as:","A calming tea","A cough syrup","A skin cream","A spice for meat"],
+["Which herb contains thymol?","Thyme","Rice","Cucumber","Lettuce"],
+["Wormwood (chiba) should be avoided by:","Pregnant women, children and people with epilepsy","Healthy adults in small amounts only","Everyone over 18","Plants"],
+["Black seed may affect:","Blood sugar and blood pressure","Eye colour","Height","Hair colour"],
+["Where in Morocco is saffron famously grown?","Around Taliouine","In the Sahara dunes only","In Tangier port","On the Atlantic coast only"],
+["Fenugreek in large amounts is not advised in:","Pregnancy","Cooking","Bread","Soups"],
+["Culinary argan oil is made from:","Roasted kernels","Raw leaves","Olive pits","Sea water"],
+["Savon beldi is:","Traditional black soap made from olives","A perfume","A tea","A type of bread"],
+["A patch test is done on:","The inside of the arm","The eyes","The tongue","The scalp of a baby"],
+["Why should oils not replace sunscreen?","They do not protect enough from sun damage","They are too expensive","They smell bad","They are illegal"],
+["Essential oils such as eucalyptus can be deadly if:","Swallowed, especially by children","Smelled briefly","Stored in dark glass","Diluted"],
+["Some essential oils are toxic to:","Cats and dogs","Rocks","Paper","Glass"],
+["Which needs a doctor rather than home remedies?","Blood in vomit or stool","Mild thirst","Slightly cold hands","A yawn"],
+["Should someone stop insulin because of a herbal remedy?","No, never without their doctor","Yes, always","Only on weekends","Only in summer"],
+["Kay (cautery with hot metal) should be avoided because it can cause:","Serious burns and infections","Better sleep","Stronger hair","No effects"],
+["Which career studies medicines from natural sources?","Pharmacognosy","Architecture","Accounting","Journalism"]]};
+
+const VARIANTS={
+'agi-credit':{org:'American Group International',line:'Agadir, Morocco · with i-Heart Therapeutic Services',code:'V751',credit:true,signName:'Julie A. Wilburn',sign:'Director, School Wellness Coordinator',signOrg:'American Group International and i-Heart Therapeutic Services',email:'agiiheart25@gmail.com',seal:'https://americangroup-international.com/agi-seal-round.webp'},
+'agi-cert':{org:'American Group International',line:'Agadir, Morocco · with i-Heart Therapeutic Services',code:'',credit:false,signName:'Julie A. Wilburn',sign:'Director, School Wellness Coordinator',signOrg:'American Group International and i-Heart Therapeutic Services',email:'agiiheart25@gmail.com',seal:'https://americangroup-international.com/agi-seal-round.webp'},
+'usa-credit':{org:'American Group USA',line:'Grantsville, Maryland, USA',code:'V751',credit:true,signName:'',sign:'CEO, American Group USA, LLC',signOrg:'American Group USA, LLC',email:'agiangliama@gmail.com',seal:''},
+'usa-cert':{org:'American Group USA',line:'Grantsville, Maryland, USA',code:'',credit:false,signName:'',sign:'CEO, American Group USA, LLC',signOrg:'American Group USA, LLC',email:'agiangliama@gmail.com',seal:''}};
+const vk=(new URLSearchParams(location.search).get('v')||location.hash.slice(1)||'agi-cert');const V=VARIANTS[vk]||VARIANTS['agi-cert'];
+const TITLE='Introduction to Natural Medicine';
+const KEY='agi-nm-'+(VARIANTS[vk]?vk:'agi-cert');
+let S=JSON.parse(localStorage.getItem(KEY)||'{"m":{},"e":{}}');const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function h(s){let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0}
+function mix(q){const o=q.slice(1).map((t,i)=>({t,ok:i===0}));o.sort((a,b)=>h(q[0]+a.t)-h(q[0]+b.t));return o}
+const PASSQ=0.6,PASSE=V.credit?0.7:0.8;const HOURS=V.credit?'1 credit · 150 hours · two semesters':'Free certificate course · 150 hours';
+const tagline=()=>V.credit?`Course ${V.code} · ${HOURS}`:HOURS;
+const app=document.getElementById('app');
+function header(){return `<section><div class="sch">${esc(V.org)} · ${esc(V.line)}</div><h1>${TITLE}${V.credit?' ('+V.code+')':''}</h1><div class="tag">${tagline()}</div></section>`}
+function modDone(i){return S.m[i]>=PASSQ}
+function semDone(s){return MODULES.every((m,i)=>m.sem!==s||modDone(i))}
+function home(){
+ const n=MODULES.filter((m,i)=>modDone(i)).length;
+ let out=header()+`<section><p>Learn how plants, food, sleep, movement and traditional Moroccan practices can support health, and how to use them safely alongside modern medicine. Read each module, try the activity and pass its quiz (3 of 5). ${V.credit?'Each semester ends with an exam (pass mark 70%). Passing both earns 1 credit, with a certificate and transcript.':'Finish all 12 modules, then pass the final exam (80%) to earn your free Certificate of Completion.'}</p>
+<div class="warn"><b>For education only.</b> This course does not qualify anyone to diagnose or treat illness. Always speak to a doctor or pharmacist before using herbs with medicines, in pregnancy or for children. Emergency in Morocco: 141 · Poison centre (CAPM): 0801 000 180. In the USA: 911 · Poison Control: 1-800-222-1222.</div>
+<div class="bar"><i style="width:${n/12*100}%"></i></div><p>${n} of 12 modules complete. Progress is saved on this device and browser.</p></section>`;
+ for(const s of [1,2]){out+=`<section><h2>${V.credit?'Semester '+s+(s===1?': Foundations':': Practice')+' · 0.5 credit · 75 hours':(s===1?'Part 1: Foundations':'Part 2: Practice')}</h2><ul class="mods">`;
+  MODULES.forEach((m,i)=>{if(m.sem!==s)return;out+=`<li><span>Module ${i+1}. ${esc(m.t)}</span><span>${modDone(i)?'<span class="done">✓ '+Math.round(S.m[i]*100)+'%</span> ':''}<button class="alt" onclick="openMod(${i})">${modDone(i)?'Review':'Start'}</button></span></li>`});
+  if(V.credit){const r=S.e[s];out+=`<li><b>Semester ${s} exam</b><span>${r!=null?'<span class="'+(r>=PASSE?'done':'lock')+'">'+Math.round(r*100)+'%</span> ':''}<button onclick="openExam(${s})" ${semDone(s)?'':'disabled'}>${semDone(s)?'Take exam':'Finish modules first'}</button></span></li>`}
+  out+='</ul></section>'}
+ if(!V.credit){const r=S.e.f;out+=`<section><h2>Final exam</h2><p>40 questions from all 12 modules. Pass mark 80%.</p>${r!=null?'<p class="'+(r>=PASSE?'done':'lock')+'">Last score: '+Math.round(r*100)+'%</p>':''}<button onclick="openExam('f')" ${semDone(1)&&semDone(2)?'':'disabled'}>${semDone(1)&&semDone(2)?'Take the final exam':'Finish all modules first'}</button></section>`}
+ if(passed())out+=certForm();
+ out+=`<section class="tag">Questions, or notarized or legalized copies of your certificate (a fee applies): ${esc(V.email)}. Course content written for ${esc(V.org)}; it is not a substitute for medical advice.</section>`;
+ app.innerHTML=out;scrollTo(0,0)}
+function passed(){return V.credit?(S.e[1]>=PASSE&&S.e[2]>=PASSE):(S.e.f>=PASSE)}
+function openMod(i){const m=MODULES[i];let out=header()+`<section><p class="noprint"><a href="#" onclick="home();return false">← All modules</a></p><div class="sch">${V.credit?'Semester '+m.sem+' · ':''}Module ${i+1} of 12</div><h2>${esc(m.t)}</h2>${m.r.map(p=>'<p>'+esc(p)+'</p>').join('')}
+<div class="note"><b>Key points</b><ul>${m.k.map(k=>'<li>'+esc(k)+'</li>').join('')}</ul></div><div class="note"><b>Activity</b><br>${esc(m.a)}</div></section><section><h2>Module quiz</h2><form id="qf">`;
+ m.q.forEach((q,j)=>{out+=`<div class="q"><b>${j+1}. ${esc(q[0])}</b>${mix(q).map((o,k)=>`<label><input type="radio" name="q${j}" value="${o.ok?1:0}"> ${esc(o.t)}</label>`).join('')}</div>`});
+ out+=`</form><button onclick="mark(${i})">Check answers</button><div id="res"></div></section>`;app.innerHTML=out;scrollTo(0,0)}
+function grade(form,n){let c=0;for(let j=0;j<n;j++){const sel=form.querySelector(`input[name=q${j}]:checked`);form.querySelectorAll(`input[name=q${j}]`).forEach(x=>{if(x.value==='1')x.parentNode.classList.add('right');else if(x.checked)x.parentNode.classList.add('wrong')});if(sel&&sel.value==='1')c++}return c}
+function mark(i){const f=document.getElementById('qf');const c=grade(f,5);const sc=c/5;S.m[i]=Math.max(S.m[i]||0,sc);save();document.getElementById('res').innerHTML=`<p class="${sc>=PASSQ?'done':'lock'}">You scored ${c} of 5. ${sc>=PASSQ?'Module complete.':'Read the module again and retry.'}</p><button class="alt" onclick="openMod(${i})">Retry</button><button onclick="home()">Back to modules</button>`}
+function examQs(s){return s==='f'?EXAM[1].concat(EXAM[2]):EXAM[s]}
+function openExam(s){const qs=examQs(s);let out=header()+`<section><p><a href="#" onclick="home();return false">← All modules</a></p><h2>${s==='f'?'Final exam':'Semester '+s+' exam'}</h2><p>${qs.length} questions. Pass mark ${PASSE*100}%. You can retake it.</p><form id="qf">`;
+ qs.forEach((q,j)=>{out+=`<div class="q"><b>${j+1}. ${esc(q[0])}</b>${mix(q).map(o=>`<label><input type="radio" name="q${j}" value="${o.ok?1:0}"> ${esc(o.t)}</label>`).join('')}</div>`});
+ out+=`</form><button onclick="markExam('${s}')">Submit exam</button><div id="res"></div></section>`;app.innerHTML=out;scrollTo(0,0)}
+function markExam(s){const qs=examQs(s);const f=document.getElementById('qf');const c=grade(f,qs.length);const sc=c/qs.length;S.e[s]=Math.max(S.e[s]||0,sc);save();document.getElementById('res').innerHTML=`<p class="${sc>=PASSE?'done':'lock'}">You scored ${c} of ${qs.length} (${Math.round(sc*100)}%). ${sc>=PASSE?'You passed.':'Not yet passed. Review the modules and try again.'}</p><button onclick="home()">Back to course</button>`;document.getElementById('res').scrollIntoView()}
+function certForm(){return `<section><h2>Your ${V.credit?'certificate and transcript':'certificate'}</h2><p>Type your full name as it should appear, then print or save as PDF.</p><label>Full name<input type="text" id="nm" value="${esc(S.name||'')}"></label>${V.credit?'<label>Student ID (optional)<input type="text" id="sid" value="'+esc(S.sid||'')+'"></label>':''}<button onclick="makeCert()">Show and print</button></section>`}
+function grd(p){p*=100;return p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F'}
+function makeCert(){const nm=document.getElementById('nm').value.trim();if(nm.length<3){document.getElementById('nm').placeholder='Please type your full name';document.getElementById('nm').focus();return}S.name=nm;const sidEl=document.getElementById('sid');S.sid=sidEl?sidEl.value.trim():'';if(!S.date)S.date=new Date().toISOString().slice(0,10);save();
+ const id='NM-'+h(vk+'|'+nm+'|'+S.date).toString(36).toUpperCase();const d=new Date(S.date+'T12:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+ const seal=V.seal?`<img class="seal" src="${V.seal}" alt="" onerror="this.remove()">`:'';
+ const sig=`<div class="sig"><div><div class="s">${esc(V.signName)}</div>${V.signName?esc(V.signName)+'<br>':''}${esc(V.sign)}<br><small>${esc(V.signOrg)}</small></div><div><div class="s" style="font:600 1.1rem system-ui">${d}</div>Date of completion<br><small>Certificate no. ${id}</small></div></div>`;
+ let c=`<div class="certbox">${seal}<div class="sch">${esc(V.org)} · ${esc(V.line)}</div><div class="big">Certificate of Completion</div><div>This certifies that</div><div class="nm">${esc(nm)}</div><div>has successfully completed</div><div class="big" style="font-size:1.5rem">${TITLE}${V.credit?' ('+V.code+')':''}</div><div>${tagline()}${V.credit?'':' · Final exam score '+Math.round(S.e.f*100)+'%'}</div><p style="font-size:.85rem;color:#555;max-width:640px;margin:10px auto">An educational course. It does not qualify the holder to diagnose or treat illness.</p>${sig}</div>`;
+ if(V.credit)c+=`<div class="certbox" style="text-align:left">${seal}<div class="sch">${esc(V.org)} · ${esc(V.line)}</div><div class="big" style="font-size:1.5rem">Course Transcript</div><p><b>Student:</b> ${esc(nm)}${S.sid?' · <b>Student ID:</b> '+esc(S.sid):''}<br><b>Course:</b> ${TITLE} (${V.code}) · High school elective<br><b>Completed:</b> ${d} · <b>Transcript no.</b> ${id}</p><table><tr><th>Term</th><th>Hours</th><th>Exam score</th><th>Grade</th><th>Credit</th></tr><tr><td>Semester 1: Foundations (Modules 1 to 6)</td><td>75</td><td>${Math.round(S.e[1]*100)}%</td><td>${grd(S.e[1])}</td><td>0.5</td></tr><tr><td>Semester 2: Practice (Modules 7 to 12)</td><td>75</td><td>${Math.round(S.e[2]*100)}%</td><td>${grd(S.e[2])}</td><td>0.5</td></tr><tr><th>Total</th><th>150</th><th>${Math.round((S.e[1]+S.e[2])*50)}%</th><th>${grd((S.e[1]+S.e[2])/2)}</th><th>1.0</th></tr></table><p style="font-size:.85rem">Grading scale: A 90 to 100, B 80 to 89, C 70 to 79. Pass mark 70%. Contact: ${esc(V.email)}</p>${sig}</div>`;
+ const box=document.getElementById('cert');box.innerHTML=c+'<p class="noprint"><button onclick="print()">Print or save as PDF</button><button class="alt" onclick="document.getElementById(\'cert\').style.display=\'none\';home()">Back</button></p>';box.style.display='block';app.innerHTML='';scrollTo(0,0)}
+home();
+</script></body></html>

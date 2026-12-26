@@ -32,7 +32,7 @@ export async function GET(request: Request) {
     overrideAccess: true,
   })
 
-  const header = ["Date and time", "Student", "Grade", "Parent", "Parent email", "Reason", "Late count this month", "Recorded by", "Parent emailed", "Type", "Parent confirmed"]
+  const header = ["Date and time", "Student", "Grade", "Parent", "Parent email", "Reason", "Late count this month", "Recorded by", "Parent emailed", "Type", "Parent confirmed", "Minutes late"]
   const rows = (result.docs as any[]).map(d => [
     new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Casablanca", dateStyle: "short", timeStyle: "short" }).format(new Date(d.arrivedAt)),
     d.studentName,
@@ -45,6 +45,7 @@ export async function GET(request: Request) {
     d.emailSent ? "Yes" : "No",
     lateKind(d.kind).label,
     d.parentConfirmedAt ? d.parentConfirmedAt : "Not yet",
+    d.minutesLate,
   ])
   const csv = "﻿" + [header, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n")
 

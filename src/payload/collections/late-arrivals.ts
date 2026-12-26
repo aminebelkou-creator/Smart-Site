@@ -31,6 +31,7 @@ export const LateArrivals: CollectionConfig = {
     { name: "parentName", type: "text" },
     { name: "parentEmail", type: "email", required: true },
     { name: "arrivedAt", type: "date", required: true, admin: { date: { pickerAppearance: "dayAndTime" } } },
+    { name: "minutesLate", type: "number", min: 0 },
     { name: "reason", type: "text" },
     { name: "signedInBy", type: "text", admin: { description: "Staff member who recorded it" } },
     { name: "monthKey", type: "text", index: true, admin: { description: "YYYY-MM, used for the monthly report" } },

@@ -11,7 +11,7 @@ import { TEACHER_COOKIE, readSessionToken } from "@/lib/teacher-auth"
 export const dynamic = "force-dynamic"
 
 const SCHOOL_TZ = "Africa/Casablanca"
-const REPLY_TO = "americanschoolagadir@gmail.com"
+const REPLY_TO = "groupinternationala@gmail.com"
 
 function esc(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
   const kind = lateKind(text("kind", 40))
   const early = kind.value === "leaving-early"
   if (!studentName) return NextResponse.json({ ok: false, error: "Student name is required." }, { status: 400 })
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(parentEmail)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(parentEmail) || /[,;<>"]/.test(parentEmail)) {
     return NextResponse.json({ ok: false, error: "Please enter a valid parent email." }, { status: 400 })
   }
 
@@ -67,7 +67,12 @@ export async function POST(request: Request) {
     const d = new Date(given)
     if (!Number.isNaN(d.getTime())) arrived = d
   }
-  const monthKey = monthKeyOf(arrived)
+  // The tablet's own day and time, printed as typed so a time zone difference cannot change them.
+  const localDay = /^\d{4}-\d{2}-\d{2}$/.test(text("localDay")) ? text("localDay") : ""
+  const localTime = /^([01]\d|2[0-3]):[0-5]\d$/.test(text("localTime")) ? text("localTime") : ""
+  const minutes = Number(body.minutesLate)
+  const minutesLate = Number.isInteger(minutes) && minutes >= 1 && minutes <= 300 ? minutes : null
+  const monthKey = localDay ? localDay.slice(0, 7) : monthKeyOf(arrived)
 
   const previous = await payload.count({
     collection: "late-arrivals",
@@ -94,6 +99,7 @@ export async function POST(request: Request) {
       parentEmail,
       arrivedAt: arrived.toISOString(),
       reason,
+      minutesLate,
       signedInBy: staff.name || staff.email,
       monthKey,
       monthCount,
@@ -104,11 +110,15 @@ export async function POST(request: Request) {
     overrideAccess: true,
   })
 
-  const when = new Intl.DateTimeFormat("en-GB", {
+  const schoolWhen = new Intl.DateTimeFormat("en-GB", {
     timeZone: SCHOOL_TZ,
     dateStyle: "full",
     timeStyle: "short",
   }).format(arrived)
+  const when =
+    localDay && localTime
+      ? `${new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", dateStyle: "full" }).format(new Date(`${localDay}T12:00:00Z`))} at ${localTime}`
+      : schoolWhen
   const monthName = new Intl.DateTimeFormat("en-GB", { timeZone: SCHOOL_TZ, month: "long", year: "numeric" }).format(arrived)
   const times = monthCount === 1 ? "1 time" : `${monthCount} times`
   const greeting = parentName ? `Dear ${esc(parentName)},` : "Dear parent or guardian,"
@@ -122,7 +132,7 @@ export async function POST(request: Request) {
       replyTo: REPLY_TO,
       subject: `${kind.label}: ${studentName}, ${new Intl.DateTimeFormat("en-GB", { timeZone: SCHOOL_TZ, dateStyle: "medium" }).format(arrived)}`,
       html: `<p>${greeting}</p>
-<p>We are writing to let you know that <strong>${esc(studentName)}</strong>${grade ? ` (${esc(grade)})` : ""} ${kind.phrase} on ${esc(when)}.${reason ? ` The reason given was: ${esc(reason)}.` : ""}</p>
+<p>We are writing to let you know that <strong>${esc(studentName)}</strong>${grade ? ` (${esc(grade)})` : ""} ${kind.phrase} on ${esc(when)}.${minutesLate ? ` They were <strong>${minutesLate} ${minutesLate === 1 ? "minute" : "minutes"} late</strong>.` : ""}${reason ? ` The reason given was: ${esc(reason)}.` : ""}</p>
 <p>This is the <strong>${times}</strong> that ${esc(studentName)} has ${early ? "left early" : "been late"} in ${esc(monthName)}.</p>
 <p><strong>Please confirm that you received this message:</strong></p>
 <p><a href="${confirmUrl}" style="display:inline-block;background:#0A3161;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none">I received this message</a></p>

@@ -10,7 +10,7 @@ const contentVariants = tv({
     container: "gap-content-lg flex flex-col",
     layout: "gap-content flex flex-col",
     copy: "gap-content flex flex-col text-pretty",
-    media: "border-dark-border bg-neutral relative overflow-hidden border",
+    media: "agi-content-media border-dark-border bg-neutral relative overflow-hidden border",
     richText: "[&>*+*]:mt-content",
     buttonContainer: "flex",
     button: "gap-content-sm inline-flex items-center",

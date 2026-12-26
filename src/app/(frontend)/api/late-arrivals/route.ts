@@ -11,6 +11,8 @@ import { TEACHER_COOKIE, readSessionToken } from "@/lib/teacher-auth"
 export const dynamic = "force-dynamic"
 
 const SCHOOL_TZ = "Africa/Casablanca"
+// The school keeps a copy of every notice, in the same inboxes as the other website forms.
+const SCHOOL_COPY = ["americanschoolagadir@gmail.com", "groupinternationala@gmail.com"]
 const REPLY_TO = "groupinternationala@gmail.com"
 
 function esc(value: string): string {
@@ -143,6 +145,19 @@ export async function POST(request: Request) {
     await payload.update({ collection: "late-arrivals", id: doc.id, data: { emailSent: true }, overrideAccess: true })
   } catch (error) {
     payload.logger?.error?.(`Late arrival email failed: ${(error as Error)?.message}`)
+  }
+
+  // Sent separately, without the parent's confirm button, so staff cannot confirm by mistake.
+  try {
+    await payload.sendEmail({
+      to: SCHOOL_COPY,
+      replyTo: parentEmail,
+      subject: `${emailSent ? "Copy" : "NOT SENT TO PARENT"}: ${kind.label}: ${studentName}`,
+      html: `<p>${emailSent ? `This notice was emailed to the parent at ${esc(parentEmail)}.` : `<strong>The email to the parent (${esc(parentEmail)}) could not be sent.</strong> Please contact them.`}</p>
+<p>Student: ${esc(studentName)}<br>Grade: ${esc(grade || "-")}<br>Type: ${esc(kind.label)}<br>When: ${esc(when)}${minutesLate ? `<br>Minutes late: ${minutesLate}` : ""}${reason ? `<br>Reason: ${esc(reason)}` : ""}<br>Total this month: ${monthCount}</p>`,
+    })
+  } catch (error) {
+    payload.logger?.error?.(`Late arrival school copy failed: ${(error as Error)?.message}`)
   }
 
   return NextResponse.json({ ok: true, monthCount, emailSent })

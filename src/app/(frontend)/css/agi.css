@@ -1437,3 +1437,20 @@ section#high-school-courses.agi-small-logo .agi-content-media { width: 210px; }
 @media (min-width: 768px) {
   section.agi-small-logo .grid > .agi-content-media { justify-self: center; }
 }
+
+/* ---------- affiliates: a quiet row of small logos (cards style "logos" + class "agi-affiliates") ---------- */
+section.agi-affiliates { padding-top: 28px !important; padding-bottom: 36px !important; }
+section.agi-affiliates .agi-cards--logos {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px 44px;
+}
+section.agi-affiliates .agi-logo { width: auto; padding: 0; border: 0; background: none; box-shadow: none; }
+section.agi-affiliates .agi-logo__img { width: 72px; height: 60px; filter: none; opacity: 1; }
+section.agi-affiliates .agi-logo:nth-child(2) .agi-logo__img { width: 122px; }
+section.agi-affiliates .agi-logo__name {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+@media (max-width: 480px) {
+  section.agi-affiliates .agi-cards--logos { gap: 14px 22px; }
+  section.agi-affiliates .agi-logo__img { width: 60px; height: 50px; }
+  section.agi-affiliates .agi-logo:nth-child(2) .agi-logo__img { width: 102px; }
+}

@@ -1454,3 +1454,5 @@ section.agi-affiliates .agi-logo__name {
   section.agi-affiliates .agi-logo__img { width: 60px; height: 50px; }
   section.agi-affiliates .agi-logo:nth-child(2) .agi-logo__img { width: 102px; }
 }
+section.agi-affiliates .agi-more-row { margin: 16px 0 0; text-align: center; }
+section.agi-affiliates .agi-more-row .agi-more { font-size: 14px; }
